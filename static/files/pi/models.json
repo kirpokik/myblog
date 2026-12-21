@@ -1,0 +1,25 @@
+{
+  "providers": {
+    "ollama": {
+      "api": "openai-completions",
+      "apiKey": "ollama",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "models": [
+        {
+          "id": "qwen3.5:9b",
+          "contextWindow": 32768,
+          "maxTokens": 4096,
+          "reasoning": true,
+          "input": ["text", "image"]
+        },
+        {
+          "id": "gemma4:12b",
+          "contextWindow": 32768,
+          "maxTokens": 4096,
+          "reasoning": true,
+          "input": ["text", "image"]
+        }
+      ]
+    }
+  }
+}

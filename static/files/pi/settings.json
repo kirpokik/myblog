@@ -1,0 +1,10 @@
+{
+  "defaultProvider": "ollama",
+  "defaultModel": "qwen3.5:9b",
+  "defaultThinkingLevel": "off",
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 4096,
+    "keepRecentTokens": 4096
+  }
+}

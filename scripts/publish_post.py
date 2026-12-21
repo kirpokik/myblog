@@ -74,14 +74,18 @@ def parse_front_matter(rel, path):
         die(f"{rel}: имя файла должно быть kebab-case: <slug>.md")
     if re.search(r"\b(TODO|TBD|FIXME|Lorem ipsum)\b", text, re.I):
         die(f"{rel}: в тексте остались заглушки (TODO/TBD/FIXME/Lorem ipsum)")
-    for ref in re.findall(r"""["'(\s]((?:/images/|/assets/)[^)"'\s>]+)""", text):
+    refs = []
+    for ref in re.findall(r"""["'(\s]((?:/images/|/assets/|/files/)[^)"'\s>]+)""", text):
         ref = ref.split("?")[0].split("#")[0]
-        if not (REPO / "static" / ref.lstrip("/")).exists():
+        static_rel = "static/" + ref.lstrip("/")
+        if not (REPO / static_rel).exists():
             die(f"{rel}: ссылка на отсутствующий файл: {ref}")
+        if static_rel not in refs:
+            refs.append(static_rel)
     title = field("title")
     if len(title) >= 2 and title[0] == title[-1] and title[0] in "\"'":
         title = title[1:-1]
-    return title
+    return title, refs
 
 
 def build_and_get_url(rel):
@@ -139,7 +143,9 @@ def wait_http(url):
 def main():
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
     path, rel = resolve_file(arg)
-    title = parse_front_matter(rel, path)
+    title, image_refs = parse_front_matter(rel, path)
+    extra = [x for x in os.environ.get("PUBLISH_EXTRA_FILES", "").split() if x]
+    files = [rel] + image_refs + extra
     print(f"Статья: {title}")
 
     print("Проверяю сборку Hugo...")
@@ -150,18 +156,24 @@ def main():
     if branch != "main":
         die(f"текущая ветка {branch}, публикация только из main")
 
-    if not run(["git", "status", "--porcelain", "--", rel]).stdout.strip():
-        die(f"в {rel} нет изменений относительно git — коммитить нечего")
+    if not run(["git", "status", "--porcelain", "--", *files]).stdout.strip():
+        die(f"нет изменений относительно git для {rel} и его картинок — коммитить нечего")
 
     other = run(["git", "status", "--porcelain"]).stdout.strip().splitlines()
-    other = [line for line in other if not line.endswith(" " + rel)]
+    other = [line for line in other if not any(line.endswith(" " + f) for f in files)]
     if other:
         print("Примечание: есть другие незакоммиченные файлы (не трогаю):")
         for line in other[:5]:
             print("  " + line)
 
     run(["git", "add", "--", rel])
-    run(["git", "commit", "-q", "-m", f"post: {title}", "--", rel])
+    if image_refs:
+        # static/images частично покрыт .gitignore — добавляем картинки принудительно
+        run(["git", "add", "-f", "--", *image_refs])
+    if extra:
+        # сопутствующие правки (CSS, удаление старой статьи и т.п.)
+        run(["git", "add", "-A", "--", *extra])
+    run(["git", "commit", "-q", "-m", f"post: {title}", "--", *files])
     run(["git", "push", "-q", "origin", "main"])
     sha = run(["git", "rev-parse", "HEAD"]).stdout.strip()
     print(f"Запушено: {sha[:8]}")

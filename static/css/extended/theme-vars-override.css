@@ -79,6 +79,24 @@
   font-style: italic;
 }
 
+/* Google Sans Code woff не содержит кириллицы: без явного bold-фейса
+   кириллические заголовки и <strong> рендерятся обычным Courier New. */
+@font-face {
+  font-family: "Google Sans Code fallback: Courier New";
+  src: local("Courier New Bold"), local("CourierNewPS-BoldMT");
+  font-display: swap;
+  font-weight: 500 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Google Sans Code fallback: Courier New";
+  src: local("Courier New Bold Italic"), local("CourierNewPS-BoldItalicMT");
+  font-display: swap;
+  font-weight: 500 700;
+  font-style: italic;
+}
+
 :root,
 [data-theme="light"] {
   --background: #fdfdfd;
@@ -1394,6 +1412,22 @@ code {
 
 .md-content h3 {
   font-size: 22px;
+}
+
+/* Маркер слева от заголовка — чтобы раздел сразу читался как заголовок. */
+.md-content h2::before,
+.md-content h3::before {
+  color: inherit;
+  font-weight: inherit;
+  margin-right: 0.4em;
+}
+
+.md-content h2::before {
+  content: "→" / "";
+}
+
+.md-content h3::before {
+  content: "▸" / "";
 }
 
 .search-page-header {
