@@ -3,7 +3,7 @@
 Эта заметка — для локального агента и для меня: что учесть при следующих статьях,
 чтобы статья сразу выглядела как надо на `ksorok.in`, и как её публиковать.
 
-Первая статья: **«I Bought a €1,000 MacBook Air M5 to Run Local AI Agents. Here's What Happened»**
+Первая статья: **«A €1,000 MacBook Air M5 for Local AI Agents»**
 - Опубликована: https://ksorok.in/posts/i-bought-a-1000-euro-macbook-air-for-local-ai-agents/
 - Коммит: `f7dcc9a` (заменила тестовую статью `running-qwen-locally-on-a-16gb-mac-with-ollama-and-pi.md`)
 
@@ -32,11 +32,11 @@
 
 ```yaml
 ---
-title: "I Bought a €1,000 MacBook Air M5 to Run Local AI Agents. Here's What Happened"
+title: "A €1,000 MacBook Air M5 for Local AI Agents"
 date: 2026-12-21
 draft: false
 description: "Ollama, Qwen 3.5 9B and Gemma 4 12B: real tok/s numbers, why 32k context, why one model at a time, and why local agents still aren't ready for real work."
-tags: ["Local AI", "Ollama", "Qwen", "Gemma", "MacBook Air", "Pi", "macOS"]
+tags: ["AI", "Local AI", "Pi", "Qwen", "Gemma"]
 categories: ["Blog"]
 ShowToc: true
 showBreadcrumbs: true
