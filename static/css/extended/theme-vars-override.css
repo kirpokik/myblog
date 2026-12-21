@@ -1430,6 +1430,30 @@ code {
   content: "▸" / "";
 }
 
+.post-comments {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.post-comments-title {
+  margin: 0 auto 8px;
+  font-size: 22px;
+}
+
+.post-comments-title::before {
+  content: "→" / "";
+  color: inherit;
+  font-weight: inherit;
+  margin-right: 0.4em;
+}
+
+.post-comments-note {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--secondary);
+}
+
 .search-page-header {
   position: relative;
   margin-top: 8px;

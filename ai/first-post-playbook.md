@@ -98,6 +98,19 @@ weight: -1
   старт Pi — ~3.4k токенов (`usage.input = 3362`), OpenCode на «2+2» — ~7.1k
   токенов; Qwen 3.5 9B — 27.5 ток/с, Gemma 4 12B — 22.0 ток/с (warm).
 
+## Комментарии (Giscus / GitHub Discussions)
+
+- Комментарии подключены через Giscus в `layouts/_partials/comments.html`
+  (копия для совместимости — `layouts/partials/comments.html`).
+- Репозиторий `kirpokik/myblog`, категория Discussions `Blog Comments`,
+  маппинг `pathname`, язык `en`, тема (`light`/`dark`) синхронизируется с
+  переключателем темы сайта.
+- Блок выводится на статьях с `comments: true` (в front matter; также включён
+  глобально в `config.yaml`). Первый комментарий создаст обсуждение
+  автоматически (бот `giscus[bot]`).
+- Стили заголовка/разделителя комментариев — в
+  `static/css/extended/theme-vars-override.css`.
+
 ## Проверка перед публикацией
 
 ```bash
