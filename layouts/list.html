@@ -106,8 +106,8 @@
             <div class="compact-post-meta">
               <span>{{ .Date.Format "Jan 2, 2006" }}</span>
               {{- with .Params.tags }}
-              {{- with index . 0 }}
               <span>·</span>
+              {{- range . }}
               <span class="compact-post-tag">#{{ . }}</span>
               {{- end }}
               {{- end }}
@@ -137,8 +137,8 @@
             <div class="compact-post-meta">
               <span>{{ .Date.Format "Jan 2, 2006" }}</span>
               {{- with .Params.tags }}
-              {{- with index . 0 }}
               <span>·</span>
+              {{- range . }}
               <span class="compact-post-tag">#{{ . }}</span>
               {{- end }}
               {{- end }}
@@ -217,8 +217,8 @@
       <div class="compact-post-meta">
         <span>{{ .Date.Format "Jan 2, 2006" }}</span>
         {{- with .Params.tags }}
-        {{- with index . 0 }}
         <span>·</span>
+        {{- range . }}
         <span class="compact-post-tag">#{{ . }}</span>
         {{- end }}
         {{- end }}
