@@ -3,7 +3,7 @@ title: "A €1,000 MacBook Air M5 for Local AI Agents"
 date: 2026-12-21
 draft: false
 description: "Ollama, Qwen 3.5 9B and Gemma 4 12B: real tok/s numbers, why 32k context, why one model at a time, and why local agents still aren't ready for real work."
-tags: ["AI", "Local AI", "Pi", "Qwen", "Gemma"]
+tags: ["AI", "Local AI", "Pi"]
 categories: ["Blog"]
 ShowToc: true
 showBreadcrumbs: true
