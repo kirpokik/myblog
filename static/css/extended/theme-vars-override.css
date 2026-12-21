@@ -1432,8 +1432,15 @@ code {
 
 .post-comments {
   margin-top: 48px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
+  padding: 20px 22px 24px;
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
+  background: var(--paper-control);
+}
+
+:root[data-theme="dark"] .post-comments {
+  background: #262728;
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .post-comments-title {

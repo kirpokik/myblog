@@ -108,8 +108,11 @@ weight: -1
 - Блок выводится на статьях с `comments: true` (в front matter; также включён
   глобально в `config.yaml`). Первый комментарий создаст обсуждение
   автоматически (бот `giscus[bot]`).
-- Стили заголовка/разделителя комментариев — в
-  `static/css/extended/theme-vars-override.css`.
+- Стили блока комментариев — в `static/css/extended/theme-vars-override.css`
+  (карточка в стиле сайта, светлая/тёмная тема).
+- Кастомные темы Giscus под палитру и моноширинный шрифт сайта:
+  `static/css/giscus-light.css` и `static/css/giscus-dark.css`
+  (передаются в `data-theme` как URL `https://ksorok.in/css/...`).
 
 ## Проверка перед публикацией
 

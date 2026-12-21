@@ -6,6 +6,10 @@
   <script>
     (function () {
       var html = document.documentElement;
+      var themes = {
+        light: "{{ "css/giscus-light.css" | absURL }}",
+        dark: "{{ "css/giscus-dark.css" | absURL }}"
+      };
       function currentTheme() {
         return html.dataset.theme === "dark" ? "dark" : "light";
       }
@@ -23,7 +27,7 @@
         "data-reactions-enabled": "1",
         "data-emit-metadata": "0",
         "data-input-position": "bottom",
-        "data-theme": currentTheme(),
+        "data-theme": themes[currentTheme()],
         "data-lang": "en",
         "data-loading": "lazy"
       };
@@ -39,7 +43,7 @@
             var iframe = document.querySelector("iframe.giscus-frame");
             if (iframe && iframe.contentWindow) {
               iframe.contentWindow.postMessage(
-                { giscus: { setConfig: { theme: currentTheme() } } },
+                { giscus: { setConfig: { theme: themes[currentTheme()] } } },
                 "https://giscus.app"
               );
             }
