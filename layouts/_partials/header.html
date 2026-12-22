@@ -1,3 +1,20 @@
+{{- with site.Params.promoBar }}
+{{- $promo := . }}
+{{- if .enabled }}
+<aside class="promo-bar" aria-label="Featured project: {{ $promo.name }}">
+  <div class="promo-bar-inner">
+    <a class="promo-bar-main" href="{{ $promo.url }}" target="_blank" rel="noopener noreferrer">
+      {{- with $promo.badge }}<span class="promo-badge">{{ . }}</span>{{ end }}
+      <span class="promo-copy"><strong>{{ $promo.name }}</strong>{{ with $promo.text }}<span class="promo-text"> — {{ . }}</span>{{ end }}</span>
+      <span class="promo-cta">{{ $promo.cta }} <span aria-hidden="true">↗</span></span>
+    </a>
+    {{- with $promo.readMoreUrl }}
+    <a class="promo-secondary" href="{{ . | relLangURL }}">{{ $promo.readMoreLabel }} <span aria-hidden="true">→</span></a>
+    {{- end }}
+  </div>
+</aside>
+{{- end }}
+{{- end }}
 <header class="header">
   <div class="header-nav astro-header-nav">
     {{- $label_text := (site.Params.label.text | default site.Title) }}

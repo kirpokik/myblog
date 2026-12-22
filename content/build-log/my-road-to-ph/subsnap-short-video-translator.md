@@ -9,6 +9,7 @@ draft: false
 comments: true
 share_image: "/images/subsnap-home-cover.webp"
 aliases:
+  - /build-log/my-road-to-ph/subsnap-short-video-translator-beta/
   - /build-log/my-road-to-ph/subsnap-veb-beta/
 ---
 
@@ -38,9 +39,9 @@ Open [subsnap.cloud](https://subsnap.cloud), paste a link, choose a language and
 
 Before pasting, open the video in a private browser window: if the clip requires a login or an age check, [SubSnap](https://subsnap.cloud) won't be able to process it. That's a platform restriction, not a [SubSnap](https://subsnap.cloud) bug.
 
-## What we're testing now
+## What you can do today
 
-[SubSnap App](https://subsnap.cloud) 2.3 is an **active beta**. We're working on more reliable video imports, clearer errors and better translation quality. That's why feedback matters: what worked, and what broke.
+[SubSnap App](https://subsnap.cloud) 2.3 is live. We're continuing to improve video imports, clearer errors and translation quality, so feedback still matters: tell me what worked, and what broke.
 
 Things you can test right now:
 
@@ -55,7 +56,7 @@ More details are in the [FAQ](https://subsnap.cloud/faq) and [Updates](https://s
 
 The goal is to validate the scenario on the web first, then build a proper **mobile app**. The web version is the testing ground: we want to see whether translating short videos from a link is genuinely useful.
 
-The plan: closed web beta → fix real-world issues → Android app built with React Native + Expo → iOS. There's no separate mobile backend — the app will use the same [SubSnap](https://subsnap.cloud) API.
+The plan: fix real-world issues on the web app → Android app built with React Native + Expo → iOS. There's no separate mobile backend — the app will use the same [SubSnap](https://subsnap.cloud) API.
 
 If you're curious, try it at [subsnap.cloud](https://subsnap.cloud) and tell me what worked. Quick links:
 

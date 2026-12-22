@@ -102,6 +102,35 @@
 {{- end }}
 
 {{- if and .IsHome (eq $paginator.PageNumber 1) }}
+  {{- with hugo.Data.projects }}
+  <section class="home-projects compact-posts" aria-labelledby="home-projects-heading">
+    <header class="page-header compact-posts-header">
+      <h2 id="home-projects-heading">$ cat projects.md</h2>
+    </header>
+    <div class="project-list">
+      {{- range . }}
+      {{- $project := . }}
+      <article class="project-card">
+        <div class="project-card-top">
+          <h3 class="project-card-name">{{ $project.name }}</h3>
+          {{- with $project.status }}<span class="project-status">{{ . }}</span>{{ end }}
+        </div>
+        {{- with $project.tagline }}<p class="project-card-tagline">{{ . }}</p>{{ end }}
+        {{- with $project.description }}<p class="project-card-desc">{{ . }}</p>{{ end }}
+        <div class="project-card-actions">
+          {{- with $project.url }}
+          <a class="project-action project-action-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $project.cta | default "Visit" }} <span aria-hidden="true">↗</span></a>
+          {{- end }}
+          {{- with $project.readMore }}
+          <a class="project-action project-action-secondary" href="{{ . | relLangURL }}">{{ $project.readMoreLabel | default "Read more" }} <span aria-hidden="true">→</span></a>
+          {{- end }}
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
   {{- $featuredPages := where $pages "Params.featured" true -}}
   {{- $featuredPages = first 3 ($featuredPages.ByWeight) -}}
   {{- if gt (len $featuredPages) 0 }}

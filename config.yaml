@@ -47,6 +47,16 @@ params:
   hideSummary: false
   description: Personal blog by Kostiantyn Sorokin — indie app dev, MVP builder, retro gaming, and real notes from building startups and side projects.
 
+  promoBar:
+    enabled: true
+    badge: "Live"
+    name: "SubSnap"
+    text: "translated subtitles for short videos"
+    cta: "Try it free"
+    url: "https://subsnap.cloud"
+    readMoreLabel: "Read the dev log"
+    readMoreUrl: "/build-log/my-road-to-ph/subsnap-short-video-translator/"
+
   assets:
     externalLinksInNewTab: true
     umamiWebsiteId: "d1f72a89-bede-4cb3-a1be-edf59177d826"  # ← вставь сюда ID сайта из Umami
@@ -56,10 +66,6 @@ params:
     Title: '<span class="home-prompt">[~]$ whoami<span class="cursor"></span></span>'
     Content: |
       <p>This is my personal space — no strict niche, just things that catch my attention. Apps I'm building, gadgets I picked up, movies I watched, stuff I figured out the hard way. If that sounds like your kind of content — you're in the right place. <a href="/about/" class="home-intro-link group inline-flex items-center gap-1 underline decoration-dashed underline-offset-4">Read more</a></p>
-      <div class="home-social-row home-projects-row">
-          <div class="home-social-label me-2 mb-0">What I'm building:</div>
-          <a href="https://subsnap.cloud" title="SubSnap — translated subtitles for short videos" class="home-project-link" target="_blank" rel="noopener noreferrer">SubSnap<span class="home-project-desc"> — translated subtitles for short videos</span><span class="home-project-arrow" aria-hidden="true">↗</span></a>
-      </div>
       <div class="home-social-row">
           <div class="home-social-label me-2 mb-0">Social Links:</div>
           <a href="https://www.instagram.com/ksorok.in/" title="Instagram" aria-label="Instagram" class="group inline-flex items-center gap-1 hover:text-accent p-2 hover:rotate-6 sm:p-1" target="_blank" rel="noopener noreferrer">
