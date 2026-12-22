@@ -2142,3 +2142,40 @@ button:focus-visible {
   background: color-mix(in srgb, #24282e 75%, var(--background));
   border-color: rgba(255, 255, 255, 0.08);
 }
+
+/* Home page projects row: link with short description */
+.home-info .entry-content .home-projects-row > a.home-project-link {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.home-project-desc {
+  color: var(--secondary);
+  font-weight: 400;
+}
+
+:root[data-theme="dark"] .home-project-desc {
+  color: #9aa3ad;
+}
+
+@media (hover: hover) {
+  .home-info .entry-content .home-projects-row > a.home-project-link:hover .home-project-desc {
+    color: inherit;
+    opacity: 0.85;
+  }
+}
+
+/* Let the project link flow/wrap as regular inline text on mobile */
+.home-info .entry-content .home-projects-row > a.home-project-link {
+  display: inline;
+  gap: 0;
+}
+
+.home-project-desc,
+.home-project-arrow {
+  font-size: inherit;
+}
+
+.home-project-arrow {
+  margin-left: 3px;
+}
