@@ -2043,3 +2043,26 @@ details.toc a:hover {
   background: #2b3038;
   border-color: rgba(163, 201, 170, 0.45);
 }
+
+/* Social icon links: remove the rounded box-shadow "arcs" under each icon */
+.home-info .entry-content .home-social-row > a,
+.home-info .entry-content .home-social-row > a:hover {
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+/* Header icon buttons: focus indication via soft background, never an outline box */
+.astro-header-nav #theme-toggle:focus-visible,
+.astro-header-nav .astro-icon-link:focus-visible,
+.astro-menu-btn:focus-visible {
+  outline: none;
+  background: rgba(31, 35, 40, 0.08);
+  border-radius: 8px;
+}
+
+:root[data-theme="dark"] .astro-header-nav #theme-toggle:focus-visible,
+:root[data-theme="dark"] .astro-header-nav .astro-icon-link:focus-visible,
+:root[data-theme="dark"] .astro-menu-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.10);
+}
