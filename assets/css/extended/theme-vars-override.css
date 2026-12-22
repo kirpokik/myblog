@@ -2114,3 +2114,14 @@ details.toc a:hover {
 .compact-post-item:focus-visible .compact-post-title {
   color: inherit;
 }
+
+/* Notes card titles: same accent as post titles, normal ink on hover/focus */
+.notes-post-item .notes-post-title {
+  color: var(--accent);
+  transition: color .18s ease;
+}
+
+.notes-post-item:hover .notes-post-title,
+.notes-post-item:focus-visible .notes-post-title {
+  color: inherit;
+}
