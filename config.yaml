@@ -42,7 +42,7 @@ params:
   ShowWordCount: true
   comments: true
   ShowToc: false
-  TocOpen: false
+  TocOpen: true
   hideFooter: false
   hideSummary: false
   description: Personal blog by Kostiantyn Sorokin — indie app dev, MVP builder, retro gaming, and real notes from building startups and side projects.

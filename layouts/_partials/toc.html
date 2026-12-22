@@ -1,10 +1,10 @@
 {{- $headers := findRE "<h[1-6].*?>(.|\n])+?</h[1-6]>" .Content -}}
 {{- $has_headers := ge (len $headers) 1 -}}
 {{- if $has_headers -}}
-<details class="toc"{{ if (.Param "TocOpen") }} open{{ end }}>
-    <summary accesskey="c" title="(Alt + C)">
-        <span class="title">{{- i18n "toc" | default "Table of Contents" }}</span>
-    </summary>
+<div class="toc">
+    <div class="toc-title">
+        <span class="title">Contents</span>
+    </div>
 
     <div class="inner">
         {{- if (.Param "UseHugoToc") }}
@@ -85,5 +85,5 @@
         </ul>
         {{- end }}
     </div>
-</details>
+</div>
 {{- end }}
