@@ -2104,3 +2104,16 @@ details.toc a:hover {
   transform: translateY(-0.08em);
 }
 
+
+/* Card surfaces: slightly softer background and border (~25%) by default */
+.compact-post-item,
+.notes-post-item {
+  background: color-mix(in srgb, var(--paper-control) 75%, var(--background));
+  border-color: color-mix(in srgb, var(--paper-ink) 14%, var(--paper-line));
+}
+
+:root[data-theme="dark"] .compact-post-item,
+:root[data-theme="dark"] .notes-post-item {
+  background: color-mix(in srgb, #24282e 75%, var(--background));
+  border-color: rgba(255, 255, 255, 0.08);
+}
