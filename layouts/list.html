@@ -119,7 +119,7 @@
               <span>{{ .Date.Format "Jan 2, 2006" }}</span>
               {{- with .Params.tags }}
               <span>·</span>
-              {{- range . }}
+              {{- range first 3 . }}
               <span class="compact-post-tag">#{{ . }}</span>
               {{- end }}
               {{- end }}
@@ -150,7 +150,7 @@
               <span>{{ .Date.Format "Jan 2, 2006" }}</span>
               {{- with .Params.tags }}
               <span>·</span>
-              {{- range . }}
+              {{- range first 3 . }}
               <span class="compact-post-tag">#{{ . }}</span>
               {{- end }}
               {{- end }}
