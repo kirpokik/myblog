@@ -1,7 +1,7 @@
 ---
-title: "SubSnap: Translated Subtitles for Short Videos"
+title: "SubSnap App: Translated Subtitles for Short Videos"
 date: 2026-12-22
-description: "SubSnap is my web project that adds translated subtitles to short videos from TikTok, Instagram Reels and Facebook. What works today, how to try it for free, and where it is going."
+description: "SubSnap App is my web project that adds translated subtitles to short videos from TikTok, Instagram Reels and Facebook. What works today, how to try it for free, and where it is going."
 tags: ["subsnap", "subtitles", "shorts", "web-app"]
 categories: ["my-road-to-ph"]
 type: build-log
@@ -12,13 +12,13 @@ aliases:
   - /build-log/my-road-to-ph/subsnap-veb-beta/
 ---
 
-I keep running into short videos that look interesting, but I can't understand the language. Watching someone talk without catching a word and scrolling past is frustrating. That's how **SubSnap** started — a web service that adds translated subtitles to short videos.
+I keep running into short videos that look interesting, but I can't understand the language. Watching someone talk without catching a word and scrolling past is frustrating. That's how **SubSnap App** started — a web service that adds translated subtitles to short videos.
 
 <p align="center"><img loading="lazy" decoding="async" src="/images/subsnap-home-cover.webp" alt="SubSnap homepage: paste a video link and choose the subtitle language"></p>
 
-## What SubSnap does
+## What SubSnap App does
 
-Paste a public **TikTok**, **Instagram Reels** or **Facebook** video link, pick the subtitle language, and watch the video with translated subtitles on top. The original audio stays, and SubSnap detects the spoken language and translates it for you.
+Paste a public **TikTok**, **Instagram Reels** or **Facebook** video link, pick the subtitle language, and watch the video with translated subtitles on top. The original audio stays, and SubSnap App detects the spoken language and translates it for you.
 
 - Up to 3 minutes per video.
 - Public videos with clear speech.
@@ -40,7 +40,7 @@ Before pasting, open the video in a private browser window: if the clip requires
 
 ## What we're testing now
 
-SubSnap 2.3 is an **active beta**. We're working on more reliable video imports, clearer errors and better translation quality. That's why feedback matters: what worked, and what broke.
+SubSnap App 2.3 is an **active beta**. We're working on more reliable video imports, clearer errors and better translation quality. That's why feedback matters: what worked, and what broke.
 
 Things you can test right now:
 
