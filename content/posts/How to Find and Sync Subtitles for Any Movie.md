@@ -39,8 +39,8 @@ Here’s how to use it:
 - The subtitle file will be saved next to your movie with the same filename.
 
 <p align="center">
-  <img src="/images/VLSub_1.png" alt="Subtitle delay example in VLC" style="max-width: 100%;">
-  <img src="/images/VLSub_2.png" alt="Subtitle delay example in VLC" style="max-width: 100%;">
+  <img loading="lazy" decoding="async" src="/images/VLSub_1.webp" alt="Subtitle delay example in VLC" style="max-width: 100%;">
+  <img loading="lazy" decoding="async" src="/images/VLSub_2.webp" alt="Subtitle delay example in VLC" style="max-width: 100%;">
 </p>
 
 > ⚠️ VLSub uses [https://www.opensubtitles.org](https://www.opensubtitles.org) — not the `.com` version.

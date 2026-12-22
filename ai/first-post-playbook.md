@@ -62,7 +62,7 @@ weight: -1
   работает → установка/настройка → вывод последним разделом.
 - Вывод — последний `##`: коротко и по делу, без воды.
 - Каждый `##`-раздел получает в TOC и на странице стрелку `→` слева, `###` — `▸`.
-  Это CSS на `::before` в `static/css/extended/theme-vars-override.css`,
+  Это CSS на `::before` в `assets/css/extended/theme-vars-override.css`,
   цвет и жирность наследуются от заголовка (стрелка не зелёная).
 
 ### Таблицы, схемы, код
@@ -101,14 +101,14 @@ weight: -1
 ## Комментарии (Giscus / GitHub Discussions)
 
 - Комментарии подключены через Giscus в `layouts/_partials/comments.html`
-  (копия для совместимости — `layouts/partials/comments.html`).
+  (дубли partials удалены, все переопределения лежат в `layouts/_partials/`).
 - Репозиторий `kirpokik/myblog`, категория Discussions `Blog Comments`,
   маппинг `pathname`, язык `en`, тема (`light`/`dark`) синхронизируется с
   переключателем темы сайта.
 - Блок выводится на статьях с `comments: true` (в front matter; также включён
   глобально в `config.yaml`). Первый комментарий создаст обсуждение
   автоматически (бот `giscus[bot]`).
-- Стили блока комментариев — в `static/css/extended/theme-vars-override.css`
+- Стили блока комментариев — в `assets/css/extended/theme-vars-override.css`
   (карточка в стиле сайта, светлая/тёмная тема).
 - Кастомные темы Giscus под палитру и моноширинный шрифт сайта:
   `static/css/giscus-light.css` и `static/css/giscus-dark.css`
@@ -159,7 +159,7 @@ cd ~/Projects/myblog
 
 ```bash
 git add -f -- static/files
-PUBLISH_EXTRA_FILES="static/files static/css/extended/theme-vars-override.css content/posts/running-qwen-locally-on-a-16gb-mac-with-ollama-and-pi.md scripts/publish_post.py" \
+PUBLISH_EXTRA_FILES="static/files assets/css/extended/theme-vars-override.css content/posts/running-qwen-locally-on-a-16gb-mac-with-ollama-and-pi.md scripts/publish_post.py" \
   ./scripts/publish-post.sh content/posts/i-bought-a-1000-euro-macbook-air-for-local-ai-agents.md
 ```
 

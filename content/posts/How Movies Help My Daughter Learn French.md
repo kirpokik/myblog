@@ -9,7 +9,7 @@ ShowToc: true
 comments: true
 showBreadcrumbs: true
 cover:
-  image: "/images/french-films-cover.png"  # <- путь к картинке
+  image: "/images/french-films-cover.webp"  # <- путь к картинке
   alt: "French learning with movies"
   hidden: false
 ---

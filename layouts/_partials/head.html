@@ -10,10 +10,10 @@
 })();
 </script>
 
-{{- if not .Params.robotsNoIndex }}
-<meta name="robots" content="index, follow">
-{{- else }}
+{{- if or .Params.robotsNoIndex (eq .Kind "404") }}
 <meta name="robots" content="noindex, nofollow">
+{{- else }}
+<meta name="robots" content="index, follow">
 {{- end }}
 
 <title>{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}</title>
@@ -150,9 +150,12 @@
 {{- else }}
 <link crossorigin="anonymous" href="{{ $stylesheet.RelPermalink }}" rel="preload stylesheet" as="style">
 {{- end }}
-{{ range .Site.Params.assets.customCSS }}
-  <link rel="stylesheet" href="{{ . }}">
-{{ end }}
+
+<link rel="preload" href="/fonts/GoogleSansCode-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/GoogleSansCode-Semibold.woff" as="font" type="font/woff" crossorigin>
+{{- if (.Param "comments") }}
+<link rel="preconnect" href="https://giscus.app" crossorigin>
+{{- end }}
 
 {{- if (eq .Layout `search`) -}}
 <link crossorigin="anonymous" rel="preload" as="fetch" href="../index.json">
@@ -174,7 +177,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="https://ksorok.in/favicon-32x32.png">
 <link rel="apple-touch-icon" href="https://ksorok.in/apple-touch-icon.png">
 <link rel="mask-icon" href="https://ksorok.in/safari-pinned-tab.svg">
-<meta name="theme-color" content="#2e2e33">
+<meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1f20" media="(prefers-color-scheme: dark)">
 <meta name="msapplication-TileColor" content="#2e2e33">
 
 {{ range .AlternativeOutputFormats -}}

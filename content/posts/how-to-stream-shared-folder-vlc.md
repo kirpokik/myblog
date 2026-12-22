@@ -3,7 +3,7 @@ title: "VLC + Android TV: Stream Shared PC Folders"
 date: 2025-05-31
 description: "Learn how to share a folder on your local network and stream its content on an Android TV box or smart TV using VLC, without the need for internet."
 tags: ["vlc", "network", "windows", "streaming", "tvbox"]
-categories: ["build-log"]
+categories: ["Blog"]
 category: "Blog"
 comments: true
 featured: true

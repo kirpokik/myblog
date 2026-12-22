@@ -81,12 +81,24 @@
   </ul>
 </nav>
 <header class="page-header">
-  <h1>{{ if eq .Kind "term" }}#{{ lower .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+  {{- if eq .RelPermalink "/tags/" }}
+  <h1><span class="home-prompt">[~/tags]$<span class="cursor"></span></span></h1>
+  {{- else if eq .Kind "term" }}
+  <h1>#{{ lower .Title }}</h1>
+  {{- else }}
+  <h1>{{ .Title }}</h1>
+  {{- end }}
 </header>
 {{- end }}
 
 {{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}
 {{- partial "home_info.html" . }}
+{{- end }}
+
+{{- if and .IsHome (gt $paginator.PageNumber 1) }}
+<header class="page-header">
+  <h1><span class="home-prompt">[~]$ page {{ $paginator.PageNumber }}<span class="cursor"></span></span></h1>
+</header>
 {{- end }}
 
 {{- if and .IsHome (eq $paginator.PageNumber 1) }}

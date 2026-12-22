@@ -9,6 +9,7 @@ Personal blog by Kostiantyn Sorokin — built with [Hugo](https://gohugo.io/) an
 - `content/build-log/my-road-to-ph/` — dev log (`/dev/`)
 - `themes/PaperMod/`, `layouts/` — theme and custom layout overrides
 - `static/` — images, fonts, favicons
+- `assets/css/extended/` — custom CSS (bundled and minified by Hugo)
 - `config.yaml` — site configuration
 - `content/build-log/_index.md` — archive section (`/build-log/`)
 

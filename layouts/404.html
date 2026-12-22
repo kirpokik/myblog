@@ -1,0 +1,13 @@
+{{- define "main" }}
+
+<article class="first-entry home-info page-404">
+  <header class="entry-header">
+    <h1><span class="home-prompt">[~/404]$<span class="cursor"></span></span></h1>
+  </header>
+  <div class="entry-content">
+    <p>Page not found — the link may be outdated or the page moved.</p>
+    <p><a href="{{ "/" | relLangURL }}" class="home-intro-link">← Back home</a> · <a href="{{ "/posts/" | relLangURL }}" class="home-intro-link">Browse posts</a></p>
+  </div>
+</article>
+
+{{- end }}
