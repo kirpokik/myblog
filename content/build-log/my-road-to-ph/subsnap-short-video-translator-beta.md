@@ -12,13 +12,13 @@ aliases:
   - /build-log/my-road-to-ph/subsnap-veb-beta/
 ---
 
-I keep running into short videos that look interesting, but I can't understand the language. Watching someone talk without catching a word and scrolling past is frustrating. That's how **SubSnap App** started — a web service that adds translated subtitles to short videos.
+I keep running into short videos that look interesting, but I can't understand the language. Watching someone talk without catching a word and scrolling past is frustrating. That's how [**SubSnap App**](https://subsnap.cloud) started — a web service that adds translated subtitles to short videos.
 
 <p align="center"><img loading="lazy" decoding="async" src="/images/subsnap-home-cover.webp" alt="SubSnap homepage: paste a video link and choose the subtitle language"></p>
 
-## What SubSnap App does
+## What [SubSnap App](https://subsnap.cloud) does
 
-Paste a public **TikTok**, **Instagram Reels** or **Facebook** video link, pick the subtitle language, and watch the video with translated subtitles on top. The original audio stays, and SubSnap App detects the spoken language and translates it for you.
+Paste a public **TikTok**, **Instagram Reels** or **Facebook** video link, pick the subtitle language, and watch the video with translated subtitles on top. The original audio stays, and [SubSnap App](https://subsnap.cloud) detects the spoken language and translates it for you.
 
 - Up to 3 minutes per video.
 - Public videos with clear speech.
@@ -36,11 +36,11 @@ Open [subsnap.cloud](https://subsnap.cloud), paste a link, choose a language and
 - After signing up — **3 free translations in total**.
 - Payments are off right now, and there are no paid subscriptions.
 
-Before pasting, open the video in a private browser window: if the clip requires a login or an age check, SubSnap won't be able to process it. That's a platform restriction, not a SubSnap bug.
+Before pasting, open the video in a private browser window: if the clip requires a login or an age check, [SubSnap](https://subsnap.cloud) won't be able to process it. That's a platform restriction, not a [SubSnap](https://subsnap.cloud) bug.
 
 ## What we're testing now
 
-SubSnap App 2.3 is an **active beta**. We're working on more reliable video imports, clearer errors and better translation quality. That's why feedback matters: what worked, and what broke.
+[SubSnap App](https://subsnap.cloud) 2.3 is an **active beta**. We're working on more reliable video imports, clearer errors and better translation quality. That's why feedback matters: what worked, and what broke.
 
 Things you can test right now:
 
@@ -55,7 +55,7 @@ More details are in the [FAQ](https://subsnap.cloud/faq) and [Updates](https://s
 
 The goal is to validate the scenario on the web first, then build a proper **mobile app**. The web version is the testing ground: we want to see whether translating short videos from a link is genuinely useful.
 
-The plan: closed web beta → fix real-world issues → Android app built with React Native + Expo → iOS. There's no separate mobile backend — the app will use the same SubSnap API.
+The plan: closed web beta → fix real-world issues → Android app built with React Native + Expo → iOS. There's no separate mobile backend — the app will use the same [SubSnap](https://subsnap.cloud) API.
 
 If you're curious, try it at [subsnap.cloud](https://subsnap.cloud) and tell me what worked. Quick links:
 
