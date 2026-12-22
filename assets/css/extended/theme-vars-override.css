@@ -1008,9 +1008,9 @@ code {
   gap: 4px;
   min-height: 74px;
   padding: 14px 16px;
-  border: 1px solid var(--paper-line);
+  border: 1px solid color-mix(in srgb, var(--paper-ink) 20%, var(--paper-line));
   border-radius: 8px;
-  background: #fcfdfb;
+  background: var(--paper-control);
   color: var(--paper-ink);
   text-decoration: none;
   transition: transform .18s ease, border-color .18s ease, background .18s ease;
@@ -2104,24 +2104,3 @@ details.toc a:hover {
   transform: translateY(-0.08em);
 }
 
-/* Post card titles: accent by default, normal ink on hover/focus */
-.compact-post-item .compact-post-title {
-  color: var(--accent);
-  transition: color .18s ease;
-}
-
-.compact-post-item:hover .compact-post-title,
-.compact-post-item:focus-visible .compact-post-title {
-  color: inherit;
-}
-
-/* Notes card titles: same accent as post titles, normal ink on hover/focus */
-.notes-post-item .notes-post-title {
-  color: var(--accent);
-  transition: color .18s ease;
-}
-
-.notes-post-item:hover .notes-post-title,
-.notes-post-item:focus-visible .notes-post-title {
-  color: inherit;
-}
