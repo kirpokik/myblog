@@ -2103,3 +2103,14 @@ details.toc a:hover {
   line-height: 1;
   transform: translateY(-0.08em);
 }
+
+/* Post card titles: accent by default, normal ink on hover/focus */
+.compact-post-item .compact-post-title {
+  color: var(--accent);
+  transition: color .18s ease;
+}
+
+.compact-post-item:hover .compact-post-title,
+.compact-post-item:focus-visible .compact-post-title {
+  color: inherit;
+}
