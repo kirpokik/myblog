@@ -2066,3 +2066,40 @@ details.toc a:hover {
 :root[data-theme="dark"] .astro-menu-btn:focus-visible {
   background: rgba(255, 255, 255, 0.10);
 }
+
+/* Home page projects row (above social links) */
+.home-projects-row {
+  margin-top: 8px;
+}
+
+.home-info .entry-content .home-projects-row > a.home-project-link {
+  gap: 4px;
+  padding: 4px 8px;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .home-info .entry-content .home-projects-row > a.home-project-link:hover {
+    color: var(--accent-hover);
+    background: var(--paper-control);
+    box-shadow: none;
+  }
+}
+
+:root[data-theme="dark"] .home-info .entry-content .home-projects-row > a.home-project-link {
+  color: var(--accent);
+}
+
+:root[data-theme="dark"] .home-info .entry-content .home-projects-row > a.home-project-link:hover {
+  color: var(--accent-hover);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.home-project-arrow {
+  font-size: 0.82em;
+  line-height: 1;
+  transform: translateY(-0.08em);
+}
