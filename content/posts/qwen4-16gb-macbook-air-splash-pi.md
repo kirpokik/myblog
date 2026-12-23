@@ -72,36 +72,6 @@ In the real Pi session on this blog:
 
 So it's not the 53.88 tok/s from the M6 Mac mini video, but on a 16 GB M5 Air it's a clear step up from the old 9B setup.
 
-## Did Pi handle a real blog task?
-
-Yes. I gave Pi `AGENTS.md` rules and this task (in Russian):
-
-```text
-Сначала прочитай AGENTS.md в этом репозитории.
-
-Задача: внеси одно небольшое изменение в статью:
-content/posts/i-bought-a-1000-euro-macbook-air-for-local-ai-agents.md
-
-- Переименуй заголовок раздела "## What doesn't work" в "## What still doesn't work".
-- Больше ничего в статье не меняй.
-- Не трогай config.yaml, layouts, тему и другие файлы.
-- Не читай файлы .env* и не используй sudo.
-
-Затем опубликуй статью командой:
-./scripts/publish-post.sh content/posts/i-bought-a-1000-euro-macbook-air-for-local-ai-agents.md
-
-Дождись завершения скрипта и сообщи:
-1. хэш коммита,
-2. статус деплоя Vercel,
-3. URL статьи на live-сайте и HTTP-статус.
-
-Если что-то упадёт — остановись и покажи точную ошибку, не обходи скрипт.
-```
-
-It edited the heading, ran the publish script, and reported commit `f7237754`, Vercel status `success`, and the live URL with HTTP 200. I checked the live page independently: the new heading `## What still doesn't work` was there and the old one was gone. When I asked `готово?`, it ran `git status`, `git log`, `grep` and `curl` on its own and reported the same result.
-
-The workflow is still supervised, but this is the first local setup on this machine that could take a real edit + publish task to the end.
-
 ## Quick 16 GB memory check
 
 Qwen 4 is most of the machine's RAM, so it helps to see what's left. My quick check is:
