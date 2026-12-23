@@ -48,3 +48,8 @@ run*_logs/
 run*_logs.zip
 zz.png
 current-*.png
+
+# Source images for Hugo image processing (img shortcode)
+!assets/images/
+!assets/images/*.webp
+!assets/images/*.png
