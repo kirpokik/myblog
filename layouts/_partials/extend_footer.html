@@ -69,7 +69,7 @@
 
   const search = (query) => {
     const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    if (!tokens.length) return items.slice(0, 8);
+    if (!tokens.length) return [];
     return items
       .map((item) => {
         let score = 0;
