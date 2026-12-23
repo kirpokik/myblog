@@ -1,8 +1,8 @@
 ---
-title: "Why Pi for Local AI, and How I Added Live tok/s to Its Footer"
+title: "Pi for Local AI + Live tok/s in the Footer"
 date: 2026-12-23
 draft: false
-description: "Why I used Pi as the terminal agent for local Qwen 4, how it compares with heavier alternatives, and the extension script that adds live tok/s, TTFT and token usage to Pi's footer."
+description: "Why I use the Pi coding agent with local Qwen4 on a 16 GB Mac, how it compares with OpenCode, and the extension that adds live tok/s, TTFT and token usage to Pi's footer."
 tags: ["AI", "Local AI", "Pi", "Qwen", "Extensions"]
 categories: ["Blog"]
 ShowToc: true
