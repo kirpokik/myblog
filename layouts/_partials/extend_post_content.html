@@ -1,0 +1,23 @@
+{{- if and .IsPage (ne .RelPermalink "/about/") (ne .Layout "search") (ne .Layout "archives") -}}
+{{- $related := site.RegularPages.Related . | first 3 -}}
+{{- with $related }}
+<section class="related-posts" aria-labelledby="related-posts-heading">
+  <header class="related-posts-header">
+    <h2 id="related-posts-heading">Related posts</h2>
+  </header>
+  <ul class="related-posts-list">
+    {{- range . }}
+    <li>
+      <a class="related-post-card" href="{{ .RelPermalink }}">
+        <span class="related-post-title">{{ .Title }}</span>
+        <span class="related-post-meta">
+          {{- if .Date }}<span>{{ .Date.Format "Jan 2, 2006" }}</span>{{ end }}
+          {{- with .Params.tags }}<span>·</span><span>#{{ index . 0 }}</span>{{ end }}
+        </span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- end -}}

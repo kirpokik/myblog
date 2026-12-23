@@ -218,6 +218,10 @@
   {{- end }}
   {{- end }}
 
+  <div class="all-posts-link-wrap">
+    <a class="all-posts-link" href="{{ "/posts/" | relLangURL }}">All posts <span aria-hidden="true">→</span></a>
+  </div>
+
 {{- else }}
   {{- $term := .Data.Term }}
   {{- if eq .RelPermalink "/dev/" }}

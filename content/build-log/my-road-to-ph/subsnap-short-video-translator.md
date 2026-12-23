@@ -15,7 +15,7 @@ aliases:
 
 I keep running into short videos that look interesting, but I can't understand the language. Watching someone talk without catching a word and scrolling past is frustrating. That's how [**SubSnap App**](https://subsnap.cloud) started — a web service that adds translated subtitles to short videos.
 
-<p align="center"><img loading="lazy" decoding="async" src="/images/subsnap-home-cover.webp" alt="SubSnap homepage: paste a video link and choose the subtitle language"></p>
+<p align="center">{{< img src="/images/subsnap-home-cover.webp" alt="SubSnap homepage: paste a video link and choose the subtitle language" style="max-width: 100%;" >}}</p>
 
 ## What [SubSnap App](https://subsnap.cloud) does
 

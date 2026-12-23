@@ -1,0 +1,26 @@
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $style := .Get "style" -}}
+{{- $class := .Get "class" -}}
+{{- $sizes := .Get "sizes" | default "(max-width: 736px) 100vw, 736px" -}}
+{{- $res := resources.Get (strings.TrimPrefix "/" $src) -}}
+{{- if $res -}}
+  {{- $origW := $res.Width -}}
+  {{- $srcset := slice -}}
+  {{- $fallback := $res -}}
+  {{- range (slice 480 768 1080) -}}
+    {{- if lt . $origW -}}
+      {{- $r := $res.Resize (printf "%dx" .) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if gt $origW 1440 -}}
+    {{- $fallback = $res.Resize "1440x" -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $fallback.RelPermalink 1440) -}}
+  {{- else -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $res.RelPermalink $origW) -}}
+  {{- end -}}
+  <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="{{ $sizes }}" width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" loading="lazy" decoding="async" alt="{{ $alt }}"{{ with $class }} class="{{ . }}"{{ end }}{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
+{{- else -}}
+  <img src="{{ $src }}" loading="lazy" decoding="async" alt="{{ $alt }}"{{ with $class }} class="{{ . }}"{{ end }}{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
+{{- end -}}
