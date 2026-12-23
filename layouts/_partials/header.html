@@ -12,28 +12,7 @@
     <a class="promo-secondary" href="{{ . | relLangURL }}">{{ $promo.readMoreLabel }} <span aria-hidden="true">→</span></a>
     {{- end }}
   </div>
-  <button type="button" class="promo-close" aria-label="Dismiss promo bar" title="Dismiss">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
-  </button>
 </aside>
-<script>
-(() => {
-  const bar = document.querySelector(".promo-bar");
-  if (!bar) return;
-  try {
-    if (localStorage.getItem("promoBarDismissed") === "1") {
-      bar.hidden = true;
-      return;
-    }
-  } catch (e) {}
-  const btn = bar.querySelector(".promo-close");
-  if (!btn) return;
-  btn.addEventListener("click", () => {
-    bar.hidden = true;
-    try { localStorage.setItem("promoBarDismissed", "1"); } catch (e) {}
-  });
-})();
-</script>
 {{- end }}
 {{- end }}
 <header class="header">
