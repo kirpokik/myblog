@@ -5,7 +5,7 @@
   <div class="promo-bar-inner">
     <a class="promo-bar-main" href="{{ $promo.url }}" target="_blank" rel="noopener noreferrer">
       {{- with $promo.badge }}<span class="promo-badge">{{ . }}</span>{{ end }}
-      <span class="promo-copy"><strong>{{ $promo.name }}</strong>{{ with $promo.text }}<span class="promo-text"> — {{ . }}</span>{{ end }}</span>
+      <span class="promo-copy">{{ with $promo.eyebrow }}<span class="promo-eyebrow">{{ . }}:</span> {{ end }}<strong>{{ $promo.name }}</strong>{{ with $promo.text }}<span class="promo-text"> — {{ . }}</span>{{ end }}</span>
       <span class="promo-cta">{{ $promo.cta }} <span aria-hidden="true">↗</span></span>
     </a>
     {{- with $promo.readMoreUrl }}

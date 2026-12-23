@@ -2448,3 +2448,37 @@ button:focus-visible {
     gap: 10px;
   }
 }
+
+/* Promo bar eyebrow + tighter current-projects block */
+.promo-eyebrow {
+  font-weight: 600;
+}
+
+.home-info.first-entry {
+  margin-bottom: 1rem;
+}
+
+.home-projects {
+  padding-top: 1.75rem;
+}
+
+.home-projects .page-header {
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .promo-bar-inner {
+    flex-wrap: wrap;
+    gap: 1px 8px;
+  }
+
+  .promo-bar-main {
+    flex-wrap: wrap;
+    gap: 1px 5px;
+  }
+
+  .promo-eyebrow {
+    display: none;
+  }
+}

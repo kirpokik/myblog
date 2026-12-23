@@ -50,11 +50,12 @@ params:
   promoBar:
     enabled: true
     badge: "Live"
+    eyebrow: "My current projects"
     name: "SubSnap"
-    text: "translated subtitles for short videos"
+    text: "short video translator"
     cta: "Try it free"
     url: "https://subsnap.cloud"
-    readMoreLabel: "Read the dev log"
+    readMoreLabel: "Read more"
     readMoreUrl: "/build-log/my-road-to-ph/subsnap-short-video-translator/"
 
   assets:
