@@ -72,14 +72,6 @@ In the real Pi session on this blog:
 
 So it's not the 53.88 tok/s from the M6 Mac mini video, but on a 16 GB M5 Air it's a clear step up from the old 9B setup.
 
-I also tried a simple everyday prompt:
-
-```text
-55+55 напомни сколько будет и дай мне 3 задачи на сложение для 5 лет
-```
-
-It answered `110`, gave three addition problems (20+30, 15+10, 40+7), and when I sent back `50 25 47` it checked all three as correct — 3/3. It just answered without asking follow-up questions. The Pi footer showed `44.0 tok/s`, `TTFT 0.83s`, `2.27s total` for that 63-token reply.
-
 ## Did Pi handle a real blog task?
 
 Yes. I gave Pi `AGENTS.md` rules and this task (in Russian):
