@@ -43,7 +43,7 @@ Pi starts with a much smaller context footprint. In my test on this machine, the
 
 On 16 GB, the model has to fit alongside macOS and apps. Both models do: ~7.6–7.7 GB on disk, tool calling, vision, and thinking support. Qwen is the smaller/faster daily driver; Gemma is a slightly bigger comparison model that also adds audio input.
 
-Quick single-run test: ~50-token prompt, 160 max output tokens, temperature 0, thinking off, 32k context. Cold speeds were 25.3 and 23.6 tok/s.
+Quick single-run test: ~50-token prompt, 160 max output tokens, temperature 0, thinking off, 32k context. Cold runs measured 25.3 and 23.6 tok/s; the warm benchmark below shows 27.5 and 22.0 tok/s. The gap is small enough that I treat 22–28 tok/s as a rough range on this machine, not a fixed number.
 
 ```text
 $ ollama bench --ctx 32768 --temp 0
@@ -77,7 +77,9 @@ That's why browsers and heavy apps must be closed first. Open a tab-heavy browse
 - **Complex tasks still fail.** I can't hand over a real multi-step task and trust the result. A 9B model loses parts of the plan and misses context.
 - **Heat.** The laptop has no fan; sustained generation makes the body noticeably warm.
 - **Speed.** 22–28 tok/s is fine in chat, but agents generate lots of tokens and call tools in between. Long outputs take real time.
-## Install and setup
+## Install from scratch
+
+If you just want the commands without the reasoning, here's the full sequence from a clean machine. The sections above explain why each step matters.
 
 Links: [Ollama](https://ollama.com) · [Pi](https://pi.dev) / [GitHub](https://github.com/earendil-works/pi) · Pi config: [zip](/files/pi-local-ai-config.zip), [models.json](/files/pi/models.json), [settings.json](/files/pi/settings.json).
 
@@ -110,4 +112,4 @@ pi --model ollama/qwen3.5:9b --thinking off
 
 ## Verdict
 
-The results aren't very encouraging yet. If you're running a local agent, you can't really work with other agents at the same time — you have to pick one or the other. I'll be back in a week with a new post, and we'll keep the series going: looking for other models and settings to get the most out of this MacBook.
+The results aren't very encouraging yet. On 16 GB you're limited to one model at a time, the 9B model loops on side tasks, and I can't trust it with a real multi-step job without watching every move. It's a useful experiment, but not something I'd hand real work to yet. I'll be back in a week with a follow-up: testing other models and settings to get more out of this MacBook.
