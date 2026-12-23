@@ -1,8 +1,8 @@
 ---
-title: "Qwen 4 on a 16 GB MacBook Air: Splash 1.8.2, Pi and Real Numbers"
+title: "Best Local Model for a 16 GB Mac: Qwen4 and Splash"
 date: 2026-12-23
 draft: false
-description: "I replaced my old Ollama setup with Splash 1.8.2, Qwen4-35B-A3B and DFlash2 on a 16 GB MacBook Air M5. The exact stack, launch flags, prompts and measured tok/s."
+description: "The best local AI I've run on a 16 GB MacBook Air M5: Qwen4-35B-A3B on Splash 1.8.2 with Pi. Stack, launch flags, prompts and measured tok/s."
 tags: ["AI", "Local AI", "Qwen", "Splash", "Pi"]
 categories: ["Blog"]
 ShowToc: true
