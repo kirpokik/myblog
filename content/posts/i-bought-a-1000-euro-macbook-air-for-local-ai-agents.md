@@ -71,7 +71,7 @@ MAX_LOADED_MODELS=1 · NUM_PARALLEL=1 · CONTEXT_LENGTH=32768
 
 That's why browsers and heavy apps must be closed first. Open a tab-heavy browser and a couple of Electron apps, and macOS starts swapping: replies get choppy, the machine gets hot, and the session turns painful. One model, one session, close the rest.
 
-## What doesn't work
+## What still doesn't work
 
 - **Loops on side tasks.** Small, clear tasks are okay. Ask it to do something on the side and it repeats commands or edits in a circle. It needs supervision.
 - **Complex tasks still fail.** I can't hand over a real multi-step task and trust the result. A 9B model loses parts of the plan and misses context.
