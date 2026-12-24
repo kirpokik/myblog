@@ -72,6 +72,191 @@ In the real Pi session on this blog:
 
 So it's not the 53.88 tok/s from the M6 Mac mini video, but on a 16 GB M5 Air it's a clear step up from the old 9B setup.
 
+## Live tok/s in the Pi footer
+
+The speed numbers above came from a small Pi extension I wrote, `qwen4-stats.ts`. It shows token usage, cache hit, tok/s, TTFT and total time at the bottom of Pi. You can [download qwen4-stats.ts here](/files/qwen4-stats.ts) — the full code is below too.
+
+{{< img src="/images/pi-tokens-footer.webp" alt="Pi footer showing the Qwen4 token stats line with cache hit, tok/s, TTFT and total time" style="max-width: 100%;" >}}
+
+<p align="center"><em>The stats line: last prompt tokens, cache hit, output tokens, tok/s, TTFT and total time.</em></p>
+
+While a response is streaming, the extension counts stream delta events and updates the line about every 200 ms:
+
+```text
+Qwen4 · 30.9 tok/s · ↓24 · TTFT 2.85s
+```
+
+When the response finishes, it switches to the numbers reported by the provider:
+
+```text
+Qwen4 · last ↑20k (cache 100%) · ↓2 · 25.0 tok/s · TTFT 0.65s · 0.73s total
+```
+
+That line is compiled from:
+
+- **input tokens** = `usage.input + usage.cacheRead + usage.cacheWrite`, with cache percentage when `cacheRead > 0`;
+- **output tokens** = `usage.output`;
+- **TTFT** = time from the request timestamp to the first streaming token;
+- **tok/s** = output tokens divided by `durationMs - TTFT`;
+- **total time** = the provider duration;
+- **tools** = number of tool calls if the assistant message had any.
+
+The final numbers matched the Splash server log closely: for a 167-token test answer the footer showed `31.7 tok/s` and `TTFT 2.85s`, while Splash logged `31.5 tok/s` and `TTFT 2.8s`. Short replies are noisier — a 2-token answer can show anything — so trust the longer completions.
+
+Save the file as `~/.pi/agent/extensions/qwen4-stats.ts`, run `/reload` in Pi, and it's active. You can also [download qwen4-stats.ts](/files/qwen4-stats.ts).
+
+```ts
+/**
+ * Qwen4 Stats Extension
+ *
+ * Adds a live/final token stats line to the Pi footer:
+ *   Qwen4 · last ↑6.8k (cache 95%) · ↓76 · 40.8 tok/s · TTFT 0.9s · 3.6s total · tools 2
+ *
+ * During streaming it shows estimated live generation speed and output tokens.
+ * After the response it uses the provider's reported usage and duration.
+ */
+
+import type { AssistantMessage, Usage } from "@earendil-works/pi-ai";
+import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
+
+const STATUS_KEY = "qwen4-stats";
+const LIVE_RENDER_INTERVAL_MS = 200;
+
+interface ActiveStream {
+	startedAt: number;
+	firstTokenAt?: number;
+	deltaTokens: number;
+	lastRenderAt: number;
+}
+
+function formatTokens(count: number): string {
+	if (count < 1000) return `${Math.round(count)}`;
+	if (count < 10000) return `${(count / 1000).toFixed(1)}k`;
+	if (count < 1000000) return `${Math.round(count / 1000)}k`;
+	return `${(count / 1000000).toFixed(1)}M`;
+}
+
+function formatSeconds(ms: number): string {
+	const seconds = ms / 1000;
+	return seconds < 10 ? `${seconds.toFixed(2)}s` : `${seconds.toFixed(1)}s`;
+}
+
+function promptTokens(usage: Usage): number {
+	return usage.input + usage.cacheRead + usage.cacheWrite;
+}
+
+function style(ctx: ExtensionContext, text: string): string {
+	const theme = ctx.ui.theme;
+	const [head, ...rest] = text.split(" · ");
+	return theme.fg("accent", head) + (rest.length > 0 ? theme.fg("dim", ` · ${rest.join(" · ")}`) : "");
+}
+
+function show(ctx: ExtensionContext, text: string): void {
+	ctx.ui.setStatus(STATUS_KEY, style(ctx, text));
+}
+
+function finalLine(message: AssistantMessage, active: ActiveStream | null): string {
+	const usage = message.usage;
+	const prompt = promptTokens(usage);
+	const output = usage.output > 0 ? usage.output : (active?.deltaTokens ?? 0);
+	const parts: string[] = [`last ↑${formatTokens(prompt)}`];
+
+	if (usage.cacheRead > 0 && prompt > 0) {
+		parts[0] += ` (cache ${Math.round((usage.cacheRead / prompt) * 100)}%)`;
+	}
+	parts.push(`↓${formatTokens(output)}`);
+
+	const durationMs = message.durationMs;
+	const ttftMs = active?.firstTokenAt !== undefined ? Math.max(0, active.firstTokenAt - active.startedAt) : undefined;
+	if (durationMs !== undefined && durationMs > 0) {
+		if (output > 0) {
+			const generationMs = ttftMs !== undefined && ttftMs < durationMs ? durationMs - ttftMs : durationMs;
+			if (generationMs > 0) {
+				parts.push(`${((output / generationMs) * 1000).toFixed(1)} tok/s`);
+			}
+		}
+		if (ttftMs !== undefined) {
+			parts.push(`TTFT ${formatSeconds(ttftMs)}`);
+		}
+		parts.push(`${formatSeconds(durationMs)} total`);
+	}
+
+	const toolCalls = message.content.filter((block) => block.type === "toolCall").length;
+	if (toolCalls > 0) {
+		parts.push(`tools ${toolCalls}`);
+	}
+	return `Qwen4 · ${parts.join(" · ")}`;
+}
+
+export default function (pi: ExtensionAPI) {
+	let active: ActiveStream | null = null;
+
+	pi.on("session_start", async (_event, ctx) => {
+		active = null;
+		ctx.ui.setStatus(STATUS_KEY, undefined);
+	});
+
+	pi.on("message_start", async (event, ctx) => {
+		if (event.message.role !== "assistant") return;
+		active = {
+			startedAt: typeof event.message.timestamp === "number" ? event.message.timestamp : Date.now(),
+			deltaTokens: 0,
+			lastRenderAt: 0,
+		};
+		show(ctx, "Qwen4 · waiting for first token…");
+	});
+
+	pi.on("message_update", async (event, ctx) => {
+		if (!active) return;
+		const update = event.assistantMessageEvent;
+		const isDelta = update.type === "text_delta" || update.type === "thinking_delta" || update.type === "toolcall_delta";
+		const isBlockStart = update.type === "text_start" || update.type === "thinking_start" || update.type === "toolcall_start";
+		if (!isDelta && !isBlockStart) return;
+
+		const now = Date.now();
+		if (isBlockStart && active.firstTokenAt === undefined) {
+			active.firstTokenAt = now;
+		}
+		if (isDelta) {
+			if (active.firstTokenAt === undefined) active.firstTokenAt = now;
+			active.deltaTokens += 1;
+		}
+		if (now - active.lastRenderAt < LIVE_RENDER_INTERVAL_MS) return;
+		active.lastRenderAt = now;
+
+		const parts: string[] = [];
+		const generationMs = active.firstTokenAt !== undefined ? Math.max(1, now - active.firstTokenAt) : 0;
+		if (generationMs > 0 && active.deltaTokens > 0) {
+			parts.push(`${((active.deltaTokens / generationMs) * 1000).toFixed(1)} tok/s`);
+		}
+		if (active.deltaTokens > 0) {
+			parts.push(`↓${formatTokens(active.deltaTokens)}`);
+		}
+		if (active.firstTokenAt !== undefined) {
+			parts.push(`TTFT ${formatSeconds(active.firstTokenAt - active.startedAt)}`);
+		}
+		if (parts.length === 0) {
+			parts.push(`generating ${formatSeconds(now - active.startedAt)}`);
+		}
+		show(ctx, `Qwen4 · ${parts.join(" · ")}`);
+	});
+
+	pi.on("message_end", async (event, ctx) => {
+		if (event.message.role !== "assistant") return;
+		const message = event.message;
+		const current = active;
+		active = null;
+
+		if (message.stopReason === "error" || message.stopReason === "aborted") {
+			const reason = message.errorMessage || message.stopReason;
+			show(ctx, `Qwen4 · ${message.stopReason === "aborted" ? "aborted" : "error"} · ${reason}`);
+			return;
+		}
+		show(ctx, finalLine(message, current));
+	});
+}
+```
+
 ## Quick 16 GB memory check
 
 Qwen 4 is most of the machine's RAM, so it helps to see what's left. My quick check is:
@@ -98,6 +283,6 @@ That's the 16 GB reality: Splash takes about 9 GB, macOS and apps take the rest,
 - Configs and benchmarks: [Barty-Bart/local-ai-resources](https://github.com/Barty-Bart/local-ai-resources/tree/main/youtube/2026-12-20-qwen-4-16gb-mac-mini)
 - Splash: [github.com/incoai/splash](https://github.com/incoai/splash)
 - Earlier setup: [A €1,000 MacBook Air M5 for Local AI Agents](/posts/i-bought-a-1000-euro-macbook-air-for-local-ai-agents/)
-- Agent and footer script: [Why Pi for Local AI, and How I Added Live tok/s to Its Footer](/posts/why-pi-local-ai-token-speed-footer/)
+- Agent and RAM monitor: [Pi for Local AI + a RAM Monitor in the Footer](/posts/why-pi-local-ai-token-speed-footer/)
 
 Testing continues: I want to try longer tasks, real coding work, and see how it behaves with the browser closed. For now, Qwen 4 + Splash + Pi is the setup I'm actually using on this MacBook Air.
