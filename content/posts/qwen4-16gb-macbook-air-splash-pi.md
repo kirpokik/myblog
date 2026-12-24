@@ -76,9 +76,9 @@ So it's not the 53.88 tok/s from the M6 Mac mini video, but on a 16 GB M5 Air it
 
 The speed numbers above came from a small Pi extension I wrote, `qwen4-stats.ts`. It adds a clean, aligned Tokens row below the Pi editor with token usage, cache hit, tok/s, TTFT and total time. You can [download qwen4-stats.ts here](/files/qwen4-stats.ts) — the full code is below too.
 
-{{< img src="/images/pi-tokens-footer.webp" alt="Pi showing aligned Tokens and Memory rows below the editor, with cache hit, tok/s, TTFT, total time, free RAM and swap" style="max-width: 100%;" >}}
+{{< img src="/images/pi-tokens-footer.webp" alt="Pi showing aligned Tokens and Memory rows above the footer, with the model name on its own bar at the bottom" style="max-width: 100%;" >}}
 
-<p align="center"><em>The Tokens row: last prompt tokens, cache hit, output tokens, tok/s, TTFT and total time (the Memory row comes from the RAM plugin).</em></p>
+<p align="center"><em>The Tokens row: last prompt tokens, cache hit, output tokens, tok/s, TTFT and total time. The Memory row comes from the RAM plugin and the model bar at the bottom from the footer plugin.</em></p>
 
 While a response is streaming, the extension counts stream delta events and updates the row about every 200 ms:
 
