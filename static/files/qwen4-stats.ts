@@ -1,8 +1,8 @@
 /**
  * Qwen4 Stats Extension
  *
- * Adds a live/final token stats line to the Pi footer:
- *   Qwen4 · last ↑6.8k (cache 95%) · ↓76 · 40.8 tok/s · TTFT 0.9s · 3.6s total · tools 2
+ * Adds a live/final token stats row below the Pi editor:
+ *   Tokens  ↑6.8k (cache 95%)  ·  ↓76  ·  40.8 tok/s  ·  TTFT 0.9s  ·  3.6s total  ·  tools 2
  *
  * During streaming it shows estimated live generation speed and output tokens.
  * After the response it uses the provider's reported usage and duration.
@@ -11,7 +11,7 @@
 import type { AssistantMessage, Usage } from "@earendil-works/pi-ai";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 
-const STATUS_KEY = "qwen4-stats";
+const WIDGET_KEY = "qwen4-stats";
 const LIVE_RENDER_INTERVAL_MS = 200;
 
 interface ActiveStream {
@@ -37,21 +37,15 @@ function promptTokens(usage: Usage): number {
 	return usage.input + usage.cacheRead + usage.cacheWrite;
 }
 
-function style(ctx: ExtensionContext, text: string): string {
-	const theme = ctx.ui.theme;
-	const [head, ...rest] = text.split(" · ");
-	return theme.fg("accent", head) + (rest.length > 0 ? theme.fg("dim", ` · ${rest.join(" · ")}`) : "");
-}
-
-function show(ctx: ExtensionContext, text: string): void {
-	ctx.ui.setStatus(STATUS_KEY, style(ctx, text));
+function show(ctx: ExtensionContext, parts: string[]): void {
+	ctx.ui.setWidget(WIDGET_KEY, [`Tokens  ${parts.join("  ·  ")}`], { placement: "belowEditor" });
 }
 
 function finalLine(message: AssistantMessage, active: ActiveStream | null): string {
 	const usage = message.usage;
 	const prompt = promptTokens(usage);
 	const output = usage.output > 0 ? usage.output : (active?.deltaTokens ?? 0);
-	const parts: string[] = [`last ↑${formatTokens(prompt)}`];
+	const parts: string[] = [`↑${formatTokens(prompt)}`];
 
 	if (usage.cacheRead > 0 && prompt > 0) {
 		parts[0] += ` (cache ${Math.round((usage.cacheRead / prompt) * 100)}%)`;
@@ -77,7 +71,7 @@ function finalLine(message: AssistantMessage, active: ActiveStream | null): stri
 	if (toolCalls > 0) {
 		parts.push(`tools ${toolCalls}`);
 	}
-	return `Qwen4 · ${parts.join(" · ")}`;
+	return parts.join("  ·  ");
 }
 
 export default function (pi: ExtensionAPI) {
@@ -85,7 +79,7 @@ export default function (pi: ExtensionAPI) {
 
 	pi.on("session_start", async (_event, ctx) => {
 		active = null;
-		ctx.ui.setStatus(STATUS_KEY, undefined);
+		ctx.ui.setWidget(WIDGET_KEY, undefined);
 	});
 
 	pi.on("message_start", async (event, ctx) => {
@@ -95,7 +89,7 @@ export default function (pi: ExtensionAPI) {
 			deltaTokens: 0,
 			lastRenderAt: 0,
 		};
-		show(ctx, "Qwen4 · waiting for first token…");
+		show(ctx, ["waiting for first token…"]);
 	});
 
 	pi.on("message_update", async (event, ctx) => {
@@ -130,7 +124,7 @@ export default function (pi: ExtensionAPI) {
 		if (parts.length === 0) {
 			parts.push(`generating ${formatSeconds(now - active.startedAt)}`);
 		}
-		show(ctx, `Qwen4 · ${parts.join(" · ")}`);
+		show(ctx, parts);
 	});
 
 	pi.on("message_end", async (event, ctx) => {
@@ -141,9 +135,9 @@ export default function (pi: ExtensionAPI) {
 
 		if (message.stopReason === "error" || message.stopReason === "aborted") {
 			const reason = message.errorMessage || message.stopReason;
-			show(ctx, `Qwen4 · ${message.stopReason === "aborted" ? "aborted" : "error"} · ${reason}`);
+			show(ctx, [message.stopReason === "aborted" ? "aborted" : "error", reason]);
 			return;
 		}
-		show(ctx, finalLine(message, current));
+		show(ctx, [finalLine(message, current)]);
 	});
 }

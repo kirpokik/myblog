@@ -74,25 +74,25 @@ So it's not the 53.88 tok/s from the M6 Mac mini video, but on a 16 GB M5 Air it
 
 ## Live tok/s in the Pi footer
 
-The speed numbers above came from a small Pi extension I wrote, `qwen4-stats.ts`. It shows token usage, cache hit, tok/s, TTFT and total time at the bottom of Pi. You can [download qwen4-stats.ts here](/files/qwen4-stats.ts) — the full code is below too.
+The speed numbers above came from a small Pi extension I wrote, `qwen4-stats.ts`. It adds a clean, aligned Tokens row below the Pi editor with token usage, cache hit, tok/s, TTFT and total time. You can [download qwen4-stats.ts here](/files/qwen4-stats.ts) — the full code is below too.
 
-{{< img src="/images/pi-tokens-footer.webp" alt="Pi footer showing the Qwen4 token stats line with cache hit, tok/s, TTFT and total time" style="max-width: 100%;" >}}
+{{< img src="/images/pi-tokens-footer.webp" alt="Pi showing aligned Tokens and Memory rows below the editor, with cache hit, tok/s, TTFT, total time, free RAM and swap" style="max-width: 100%;" >}}
 
-<p align="center"><em>The stats line: last prompt tokens, cache hit, output tokens, tok/s, TTFT and total time.</em></p>
+<p align="center"><em>The Tokens row: last prompt tokens, cache hit, output tokens, tok/s, TTFT and total time (the Memory row comes from the RAM plugin).</em></p>
 
-While a response is streaming, the extension counts stream delta events and updates the line about every 200 ms:
+While a response is streaming, the extension counts stream delta events and updates the row about every 200 ms:
 
 ```text
-Qwen4 · 30.9 tok/s · ↓24 · TTFT 2.85s
+Tokens  ↓24  ·  30.9 tok/s  ·  TTFT 2.85s
 ```
 
 When the response finishes, it switches to the numbers reported by the provider:
 
 ```text
-Qwen4 · last ↑20k (cache 100%) · ↓2 · 25.0 tok/s · TTFT 0.65s · 0.73s total
+Tokens  ↑20k (cache 100%)  ·  ↓2  ·  25.0 tok/s  ·  TTFT 0.65s  ·  0.73s total
 ```
 
-That line is compiled from:
+The row is rendered with `ctx.ui.setWidget(..., { placement: "belowEditor" })`, so it sits on its own line below the editor instead of being crammed into the footer. It is compiled from:
 
 - **input tokens** = `usage.input + usage.cacheRead + usage.cacheWrite`, with cache percentage when `cacheRead > 0`;
 - **output tokens** = `usage.output`;
@@ -109,8 +109,8 @@ Save the file as `~/.pi/agent/extensions/qwen4-stats.ts`, run `/reload` in Pi, a
 /**
  * Qwen4 Stats Extension
  *
- * Adds a live/final token stats line to the Pi footer:
- *   Qwen4 · last ↑6.8k (cache 95%) · ↓76 · 40.8 tok/s · TTFT 0.9s · 3.6s total · tools 2
+ * Adds a live/final token stats row below the Pi editor:
+ *   Tokens  ↑6.8k (cache 95%)  ·  ↓76  ·  40.8 tok/s  ·  TTFT 0.9s  ·  3.6s total  ·  tools 2
  *
  * During streaming it shows estimated live generation speed and output tokens.
  * After the response it uses the provider's reported usage and duration.
@@ -119,7 +119,7 @@ Save the file as `~/.pi/agent/extensions/qwen4-stats.ts`, run `/reload` in Pi, a
 import type { AssistantMessage, Usage } from "@earendil-works/pi-ai";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 
-const STATUS_KEY = "qwen4-stats";
+const WIDGET_KEY = "qwen4-stats";
 const LIVE_RENDER_INTERVAL_MS = 200;
 
 interface ActiveStream {
@@ -145,21 +145,15 @@ function promptTokens(usage: Usage): number {
 	return usage.input + usage.cacheRead + usage.cacheWrite;
 }
 
-function style(ctx: ExtensionContext, text: string): string {
-	const theme = ctx.ui.theme;
-	const [head, ...rest] = text.split(" · ");
-	return theme.fg("accent", head) + (rest.length > 0 ? theme.fg("dim", ` · ${rest.join(" · ")}`) : "");
-}
-
-function show(ctx: ExtensionContext, text: string): void {
-	ctx.ui.setStatus(STATUS_KEY, style(ctx, text));
+function show(ctx: ExtensionContext, parts: string[]): void {
+	ctx.ui.setWidget(WIDGET_KEY, [`Tokens  ${parts.join("  ·  ")}`], { placement: "belowEditor" });
 }
 
 function finalLine(message: AssistantMessage, active: ActiveStream | null): string {
 	const usage = message.usage;
 	const prompt = promptTokens(usage);
 	const output = usage.output > 0 ? usage.output : (active?.deltaTokens ?? 0);
-	const parts: string[] = [`last ↑${formatTokens(prompt)}`];
+	const parts: string[] = [`↑${formatTokens(prompt)}`];
 
 	if (usage.cacheRead > 0 && prompt > 0) {
 		parts[0] += ` (cache ${Math.round((usage.cacheRead / prompt) * 100)}%)`;
@@ -185,7 +179,7 @@ function finalLine(message: AssistantMessage, active: ActiveStream | null): stri
 	if (toolCalls > 0) {
 		parts.push(`tools ${toolCalls}`);
 	}
-	return `Qwen4 · ${parts.join(" · ")}`;
+	return parts.join("  ·  ");
 }
 
 export default function (pi: ExtensionAPI) {
@@ -193,7 +187,7 @@ export default function (pi: ExtensionAPI) {
 
 	pi.on("session_start", async (_event, ctx) => {
 		active = null;
-		ctx.ui.setStatus(STATUS_KEY, undefined);
+		ctx.ui.setWidget(WIDGET_KEY, undefined);
 	});
 
 	pi.on("message_start", async (event, ctx) => {
@@ -203,7 +197,7 @@ export default function (pi: ExtensionAPI) {
 			deltaTokens: 0,
 			lastRenderAt: 0,
 		};
-		show(ctx, "Qwen4 · waiting for first token…");
+		show(ctx, ["waiting for first token…"]);
 	});
 
 	pi.on("message_update", async (event, ctx) => {
@@ -238,7 +232,7 @@ export default function (pi: ExtensionAPI) {
 		if (parts.length === 0) {
 			parts.push(`generating ${formatSeconds(now - active.startedAt)}`);
 		}
-		show(ctx, `Qwen4 · ${parts.join(" · ")}`);
+		show(ctx, parts);
 	});
 
 	pi.on("message_end", async (event, ctx) => {
@@ -249,10 +243,10 @@ export default function (pi: ExtensionAPI) {
 
 		if (message.stopReason === "error" || message.stopReason === "aborted") {
 			const reason = message.errorMessage || message.stopReason;
-			show(ctx, `Qwen4 · ${message.stopReason === "aborted" ? "aborted" : "error"} · ${reason}`);
+			show(ctx, [message.stopReason === "aborted" ? "aborted" : "error", reason]);
 			return;
 		}
-		show(ctx, finalLine(message, current));
+		show(ctx, [finalLine(message, current)]);
 	});
 }
 ```
