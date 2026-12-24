@@ -58,7 +58,7 @@ Pi is not magic — it's still an early, command-line-oriented tool, and a local
 
 Pi has an extension API with session events and footer status hooks. I created `~/.pi/agent/extensions/qwen4-stats.ts`; Pi auto-loads files from that folder, and `/reload` picks up changes without restarting the session.
 
-{{< img src="/images/pi-qwen4-footer.webp" alt="Pi terminal in Herdr showing the Qwen4 stats line in the footer with token counts, tok/s and TTFT" style="max-width: 100%;" >}}
+{{< img src="/images/pi-qwen4-footer.webp" alt="Pi footer in Herdr showing the Qwen4 stats line with prompt tokens, cache hit, tok/s, TTFT and total time" style="max-width: 100%;" >}}
 
 <p align="center"><em>The bottom line is the extension: last prompt tokens, cache hit, output tokens, tok/s, TTFT, total time.</em></p>
 
