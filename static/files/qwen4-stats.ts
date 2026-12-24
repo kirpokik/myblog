@@ -1,18 +1,68 @@
 /**
  * Qwen4 Stats Extension
  *
- * Adds a live/final stats line to the Pi footer:
- *   Qwen4 · last ↑6.8k (cache 95%) ↓76 · 40.8 tok/s · TTFT 0.9s · 3.6s · tools 2
+ * Adds a live/final stats line to the Pi footer (plus RAM and swap on macOS):
+ *   Qwen4 · last ↑6.8k (cache 95%) ↓76 · 40.8 tok/s · TTFT 0.9s · 3.6s · tools 2 · RAM 18% free · swap 3.8/5.0G
  *
  * During streaming it shows estimated live generation speed and output tokens.
  * After the response it uses the provider's reported usage and duration.
  */
 
+import { execFileSync } from "node:child_process";
 import type { AssistantMessage, Usage } from "@earendil-works/pi-ai";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 
 const STATUS_KEY = "qwen4-stats";
 const LIVE_RENDER_INTERVAL_MS = 200;
+const MEMORY_CACHE_MS = 1000;
+
+interface MemoryInfo {
+	freePercent?: number;
+	swapUsedMb?: number;
+	swapTotalMb?: number;
+}
+
+let memoryCache: { at: number; info: MemoryInfo } | null = null;
+
+function readMemory(): MemoryInfo | null {
+	if (memoryCache && Date.now() - memoryCache.at < MEMORY_CACHE_MS) return memoryCache.info;
+	const info: MemoryInfo = {};
+	try {
+		if (process.platform === "darwin") {
+			const pressure = execFileSync("memory_pressure", ["-Q"], { encoding: "utf8", timeout: 1500 });
+			const free = pressure.match(/free percentage:\s*(\d+)%/i);
+			if (free) info.freePercent = Number(free[1]);
+			const swap = execFileSync("sysctl", ["-n", "vm.swapusage"], { encoding: "utf8", timeout: 1500 });
+			const used = swap.match(/used = ([\d.]+)M/);
+			const total = swap.match(/total = ([\d.]+)M/);
+			if (used) info.swapUsedMb = Number(used[1]);
+			if (total) info.swapTotalMb = Number(total[1]);
+		}
+	} catch {
+		// Memory info is optional; skip it if the macOS commands are unavailable.
+	}
+	if (info.freePercent === undefined && info.swapUsedMb === undefined) {
+		memoryCache = null;
+		return null;
+	}
+	memoryCache = { at: Date.now(), info };
+	return info;
+}
+
+function memoryParts(): string[] {
+	const info = readMemory();
+	if (!info) return [];
+	const parts: string[] = [];
+	if (info.freePercent !== undefined) parts.push(`RAM ${info.freePercent}% free`);
+	if (info.swapUsedMb !== undefined) {
+		if (info.swapTotalMb !== undefined) {
+			parts.push(`swap ${(info.swapUsedMb / 1024).toFixed(1)}/${(info.swapTotalMb / 1024).toFixed(1)}G`);
+		} else {
+			parts.push(`swap ${(info.swapUsedMb / 1024).toFixed(1)}G`);
+		}
+	}
+	return parts;
+}
 
 interface ActiveStream {
 	startedAt: number;
@@ -77,6 +127,7 @@ function finalLine(message: AssistantMessage, active: ActiveStream | null): stri
 	if (toolCalls > 0) {
 		parts.push(`tools ${toolCalls}`);
 	}
+	parts.push(...memoryParts());
 	return `Qwen4 · ${parts.join(" · ")}`;
 }
 
@@ -95,7 +146,7 @@ export default function (pi: ExtensionAPI) {
 			deltaTokens: 0,
 			lastRenderAt: 0,
 		};
-		show(ctx, "Qwen4 · waiting for first token…");
+		show(ctx, `Qwen4 · waiting for first token…${memoryParts().length > 0 ? ` · ${memoryParts().join(" · ")}` : ""}`);
 	});
 
 	pi.on("message_update", async (event, ctx) => {
@@ -130,6 +181,7 @@ export default function (pi: ExtensionAPI) {
 		if (parts.length === 0) {
 			parts.push(`generating ${formatSeconds(now - active.startedAt)}`);
 		}
+		parts.push(...memoryParts());
 		show(ctx, `Qwen4 · ${parts.join(" · ")}`);
 	});
 

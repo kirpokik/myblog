@@ -2,7 +2,7 @@
 title: "Pi for Local AI + Live tok/s in the Footer"
 date: 2026-12-23
 draft: false
-description: "Why I use the Pi coding agent with local Qwen4 on a 16 GB Mac, how it compares with OpenCode, and the extension that adds live tok/s, TTFT and token usage to Pi's footer."
+description: "Why I use the Pi coding agent with local Qwen4 on a 16 GB Mac, how it compares with OpenCode, and the extension that adds live tok/s, TTFT, token usage, RAM and swap to Pi's footer."
 tags: ["AI", "Local AI", "Pi", "Qwen", "Extensions"]
 categories: ["Blog"]
 ShowToc: true
@@ -10,7 +10,7 @@ showBreadcrumbs: true
 comments: true
 ---
 
-After I moved my local setup from Ollama to Splash 1.8.2 with Qwen 4 (covered in the [previous note](/posts/qwen4-16gb-macbook-air-splash-pi/)), the other half of the experiment was the terminal agent. I used [Pi](https://pi.dev) ([GitHub](https://github.com/earendil-works/pi)) instead of OpenCode, and then added a small extension so I could see token usage and generation speed at the bottom of the Pi window.
+After I moved my local setup from Ollama to Splash 1.8.2 with Qwen 4 (covered in the [previous note](/posts/qwen4-16gb-macbook-air-splash-pi/)), the other half of the experiment was the terminal agent. I used [Pi](https://pi.dev) ([GitHub](https://github.com/earendil-works/pi)) instead of OpenCode, and then added a small extension so I could see token usage, generation speed, RAM and swap at the bottom of the Pi window.
 
 Here's the short version of why Pi, what the alternatives are, and the script.
 
@@ -54,13 +54,15 @@ I only really compared two terminal agents on this machine, so I won't pretend t
 
 Pi is not magic — it's still an early, command-line-oriented tool, and a local model needs supervision. But for running Qwen 4 against this blog repo, it was the lightest option that worked.
 
-## Adding live tok/s to Pi's footer
+## Adding live tok/s and RAM to Pi's footer
 
 Pi has an extension API with session events and footer status hooks. I created `~/.pi/agent/extensions/qwen4-stats.ts`; Pi auto-loads files from that folder, and `/reload` picks up changes without restarting the session.
 
-{{< img src="/images/pi-qwen4-footer.webp" alt="Pi footer in Herdr showing the Qwen4 stats line with prompt tokens, cache hit, tok/s, TTFT and total time" style="max-width: 100%;" >}}
+You can [download the full script here](/files/qwen4-stats.ts) — it is also included in full below.
 
-<p align="center"><em>The bottom line is the extension: last prompt tokens, cache hit, output tokens, tok/s, TTFT, total time.</em></p>
+{{< img src="/images/pi-qwen4-footer.webp" alt="Pi footer in Herdr showing the Qwen4 stats line with prompt tokens, cache hit, tok/s, TTFT, total time, free RAM and swap" style="max-width: 100%;" >}}
+
+<p align="center"><em>The bottom line is the extension: last prompt tokens, cache hit, output tokens, tok/s, TTFT, total time, free RAM and swap.</em></p>
 
 While a response is streaming, the extension counts stream delta events and updates the line about every 200 ms:
 
@@ -71,7 +73,7 @@ Qwen4 · 30.9 tok/s · ↓24 · TTFT 2.85s
 When the response finishes, it switches to the numbers reported by the provider:
 
 ```text
-Qwen4 · last ↑2.6k · ↓167 · 31.7 tok/s · TTFT 2.85s · 8.12s total
+Qwen4 · last ↑20k (cache 100%) · ↓2 · 23.5 tok/s · TTFT 0.80s · 0.89s total · RAM 11% free · swap 4.3/5.0G
 ```
 
 That line is compiled from:
@@ -81,28 +83,82 @@ That line is compiled from:
 - **TTFT** = time from the request timestamp to the first streaming token;
 - **tok/s** = output tokens divided by `durationMs - TTFT`;
 - **total time** = the provider duration;
-- **tools** = number of tool calls if the assistant message had any.
+- **tools** = number of tool calls if the assistant message had any;
+- **RAM** = free memory percentage from `memory_pressure -Q` (macOS);
+- **swap** = used/total swap from `sysctl -n vm.swapusage` (macOS).
+
+The memory numbers are refreshed at most once per second and are left out on systems where those macOS commands are unavailable. On 16 GB, seeing `RAM 11% free · swap 4.3/5.0G` in the footer is a quick reminder that the model is using most of the machine.
 
 The final numbers matched the Splash server log closely: for a 167-token test answer the footer showed `31.7 tok/s` and `TTFT 2.85s`, while Splash logged `31.5 tok/s` and `TTFT 2.8s`. Short replies are noisier — a 2-token answer can show anything — so trust the longer completions.
 
-Save the file as `~/.pi/agent/extensions/qwen4-stats.ts`, run `/reload` in Pi, and it's active. You can also [download qwen4-stats.ts](/files/qwen4-stats.ts).
+Save the file as `~/.pi/agent/extensions/qwen4-stats.ts`, run `/reload` in Pi, and it's active. The same file is available as [download qwen4-stats.ts](/files/qwen4-stats.ts).
 
 ```ts
 /**
  * Qwen4 Stats Extension
  *
- * Adds a live/final stats line to the Pi footer:
- *   Qwen4 · last ↑6.8k (cache 95%) ↓76 · 40.8 tok/s · TTFT 0.9s · 3.6s · tools 2
+ * Adds a live/final stats line to the Pi footer (plus RAM and swap on macOS):
+ *   Qwen4 · last ↑6.8k (cache 95%) ↓76 · 40.8 tok/s · TTFT 0.9s · 3.6s · tools 2 · RAM 18% free · swap 3.8/5.0G
  *
  * During streaming it shows estimated live generation speed and output tokens.
  * After the response it uses the provider's reported usage and duration.
  */
 
+import { execFileSync } from "node:child_process";
 import type { AssistantMessage, Usage } from "@earendil-works/pi-ai";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 
 const STATUS_KEY = "qwen4-stats";
 const LIVE_RENDER_INTERVAL_MS = 200;
+const MEMORY_CACHE_MS = 1000;
+
+interface MemoryInfo {
+	freePercent?: number;
+	swapUsedMb?: number;
+	swapTotalMb?: number;
+}
+
+let memoryCache: { at: number; info: MemoryInfo } | null = null;
+
+function readMemory(): MemoryInfo | null {
+	if (memoryCache && Date.now() - memoryCache.at < MEMORY_CACHE_MS) return memoryCache.info;
+	const info: MemoryInfo = {};
+	try {
+		if (process.platform === "darwin") {
+			const pressure = execFileSync("memory_pressure", ["-Q"], { encoding: "utf8", timeout: 1500 });
+			const free = pressure.match(/free percentage:\s*(\d+)%/i);
+			if (free) info.freePercent = Number(free[1]);
+			const swap = execFileSync("sysctl", ["-n", "vm.swapusage"], { encoding: "utf8", timeout: 1500 });
+			const used = swap.match(/used = ([\d.]+)M/);
+			const total = swap.match(/total = ([\d.]+)M/);
+			if (used) info.swapUsedMb = Number(used[1]);
+			if (total) info.swapTotalMb = Number(total[1]);
+		}
+	} catch {
+		// Memory info is optional; skip it if the macOS commands are unavailable.
+	}
+	if (info.freePercent === undefined && info.swapUsedMb === undefined) {
+		memoryCache = null;
+		return null;
+	}
+	memoryCache = { at: Date.now(), info };
+	return info;
+}
+
+function memoryParts(): string[] {
+	const info = readMemory();
+	if (!info) return [];
+	const parts: string[] = [];
+	if (info.freePercent !== undefined) parts.push(`RAM ${info.freePercent}% free`);
+	if (info.swapUsedMb !== undefined) {
+		if (info.swapTotalMb !== undefined) {
+			parts.push(`swap ${(info.swapUsedMb / 1024).toFixed(1)}/${(info.swapTotalMb / 1024).toFixed(1)}G`);
+		} else {
+			parts.push(`swap ${(info.swapUsedMb / 1024).toFixed(1)}G`);
+		}
+	}
+	return parts;
+}
 
 interface ActiveStream {
 	startedAt: number;
@@ -167,6 +223,7 @@ function finalLine(message: AssistantMessage, active: ActiveStream | null): stri
 	if (toolCalls > 0) {
 		parts.push(`tools ${toolCalls}`);
 	}
+	parts.push(...memoryParts());
 	return `Qwen4 · ${parts.join(" · ")}`;
 }
 
@@ -185,7 +242,7 @@ export default function (pi: ExtensionAPI) {
 			deltaTokens: 0,
 			lastRenderAt: 0,
 		};
-		show(ctx, "Qwen4 · waiting for first token…");
+		show(ctx, `Qwen4 · waiting for first token…${memoryParts().length > 0 ? ` · ${memoryParts().join(" · ")}` : ""}`);
 	});
 
 	pi.on("message_update", async (event, ctx) => {
@@ -220,6 +277,7 @@ export default function (pi: ExtensionAPI) {
 		if (parts.length === 0) {
 			parts.push(`generating ${formatSeconds(now - active.startedAt)}`);
 		}
+		parts.push(...memoryParts());
 		show(ctx, `Qwen4 · ${parts.join(" · ")}`);
 	});
 
