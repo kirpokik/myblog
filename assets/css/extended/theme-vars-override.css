@@ -2318,27 +2318,31 @@ button:focus-visible {
 .project-card {
   padding: 16px 18px;
   border-radius: 8px;
-  border: 1px solid color-mix(in srgb, var(--paper-ink) 14%, var(--paper-line));
-  background: color-mix(in srgb, var(--paper-control) 75%, var(--background));
+  border: 1px solid color-mix(in srgb, #d99a5b 28%, var(--paper-line));
+  border-left: 3px solid #e2a26b;
+  background: linear-gradient(180deg, #fffaf4 0%, #fffdf9 100%);
   color: var(--paper-ink);
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 
 :root[data-theme="dark"] .project-card {
-  background: color-mix(in srgb, #24282e 75%, var(--background));
-  border-color: rgba(255, 255, 255, 0.10);
+  background: linear-gradient(180deg, #28221d 0%, #24201c 100%);
+  border-color: rgba(226, 162, 107, 0.22);
+  border-left-color: #b97a46;
 }
 
 @media (hover: hover) {
   .project-card:hover {
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--paper-line));
+    border-color: color-mix(in srgb, #d99a5b 55%, var(--paper-line));
+    border-left-color: #d98d4a;
     transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(24, 32, 27, 0.07);
+    box-shadow: 0 8px 20px rgba(99, 64, 28, 0.08);
   }
 }
 
 :root[data-theme="dark"] .project-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 45%, rgba(255, 255, 255, 0.12));
+  border-color: rgba(226, 162, 107, 0.4);
+  border-left-color: #d99a5b;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
@@ -2361,14 +2365,20 @@ button:focus-visible {
   align-items: center;
   padding: 2px 7px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
+  border: 1px solid rgba(217, 138, 70, 0.4);
+  background: rgba(226, 162, 107, 0.16);
+  color: #9a5515;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.4;
   text-transform: uppercase;
+}
+
+:root[data-theme="dark"] .project-status {
+  border-color: rgba(240, 183, 127, 0.34);
+  background: rgba(240, 183, 127, 0.12);
+  color: #f0b77f;
 }
 
 .project-card-tagline {
