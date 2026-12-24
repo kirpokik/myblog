@@ -95,7 +95,7 @@ export default function (pi: ExtensionAPI) {
 			deltaTokens: 0,
 			lastRenderAt: 0,
 		};
-		show(ctx, "Qwen4 · ожидание первого токена…");
+		show(ctx, "Qwen4 · waiting for first token…");
 	});
 
 	pi.on("message_update", async (event, ctx) => {
@@ -141,7 +141,7 @@ export default function (pi: ExtensionAPI) {
 
 		if (message.stopReason === "error" || message.stopReason === "aborted") {
 			const reason = message.errorMessage || message.stopReason;
-			show(ctx, `Qwen4 · ${message.stopReason === "aborted" ? "прервано" : "ошибка"} · ${reason}`);
+			show(ctx, `Qwen4 · ${message.stopReason === "aborted" ? "aborted" : "error"} · ${reason}`);
 			return;
 		}
 		show(ctx, finalLine(message, current));
