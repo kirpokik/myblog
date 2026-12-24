@@ -58,9 +58,9 @@ Pi is not magic — it's still an early, command-line-oriented tool, and a local
 
 On a 16 GB machine the model is most of the RAM, so I added a second small Pi extension: `~/.pi/agent/extensions/ram-status.ts`. It adds an aligned Memory row below the Pi editor while the agent is open, so it does not collide with the Tokens row from the other script. You can [download ram-status.ts here](/files/ram-status.ts) — the full code is below too.
 
-{{< img src="/images/pi-qwen4-footer.webp" alt="Pi in Herdr showing aligned Tokens and Memory rows below the editor with free RAM, total memory and swap" style="max-width: 100%;" >}}
+{{< img src="/images/pi-qwen4-footer.webp" alt="Pi in Herdr showing aligned Tokens and Memory rows, footer totals, and the model name on its own bar at the bottom" style="max-width: 100%;" >}}
 
-<p align="center"><em>Two tidy rows below the editor: Tokens from the first script, Memory from this one.</em></p>
+<p align="center"><em>Two tidy rows below the editor (Tokens and Memory), then the footer totals, a divider, and the model name on its own bottom bar.</em></p>
 
 The Memory row looks like this:
 
@@ -179,6 +179,206 @@ export default function (pi: ExtensionAPI) {
 }
 ```
 
+## Model name on its own bottom bar
+
+Pi's built-in footer puts the model name on the right side of the token totals line. In a narrow terminal it competes with the stats and looks cramped. I added one more small extension, `~/.pi/agent/extensions/qwen4-footer.ts`, that replaces the built-in footer with a cleaner layout: working directory, session token totals and context usage, a divider line, and the current model on its own full-width row at the very bottom. You can [download qwen4-footer.ts here](/files/qwen4-footer.ts) — the full code is below too.
+
+The bottom of the Pi window then looks like this:
+
+```text
+Tokens  ↑20k (cache 100%)  ·  ↓2  ·  25.0 tok/s  ·  TTFT 0.65s  ·  0.73s total
+Memory  RAM 14% free  ·  16 GB total  ·  swap 4.4/5.0G
+~/Projects/myblog (main)
+↑123k ↓5.5k R598k CH99.8% 41.0%/48k (auto)
+──────────────────────────────────────────────────────────────
+(splash) unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS • thinking off
+```
+
+It uses `ctx.ui.setFooter(...)` to replace Pi's default footer. The extension still reads the git branch and any `ctx.ui.setStatus(...)` texts from `footerData`, sums session usage from `ctx.sessionManager.getEntries()`, and takes context usage from `ctx.getContextUsage()`. The divider is drawn across the full terminal width, and the model line is left-aligned below it instead of being pushed to the right.
+
+Save it as `~/.pi/agent/extensions/qwen4-footer.ts`, run `/reload` in Pi, and the footer switches to the new layout. If you remove the file and reload, Pi restores its built-in footer.
+
+```ts
+/**
+ * Qwen4 Footer Extension
+ *
+ * Replaces Pi's built-in footer with a cleaner bottom area: cwd, session
+ * token totals and context usage, a divider, and the current model on its
+ * own full-width line at the very bottom instead of right-aligned:
+ *
+ *   ~/Projects/myblog (main)
+ *   ↑123k ↓5.5k R579k CH99.8% 40.9%/48k (auto)
+ *   ──────────────────────────────────────────────
+ *   (splash) unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS • thinking off
+ */
+
+import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
+import type { Theme } from "@earendil-works/pi-coding-agent";
+import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
+
+function formatTokens(count: number): string {
+	if (count < 1000) return `${count}`;
+	if (count < 10000) return `${(count / 1000).toFixed(1)}k`;
+	if (count < 1000000) return `${Math.round(count / 1000)}k`;
+	if (count < 10000000) return `${(count / 1000000).toFixed(1)}M`;
+	return `${Math.round(count / 1000000)}M`;
+}
+
+function formatCwd(cwd: string, home: string | undefined): string {
+	if (!home) return cwd;
+	if (cwd === home) return "~";
+	if (cwd.startsWith(`${home}/`)) return `~${cwd.slice(home.length)}`;
+	return cwd;
+}
+
+function sanitizeStatus(text: string): string {
+	return text
+		.replace(/[\r\n\t]/g, " ")
+		.replace(/ +/g, " ")
+		.trim();
+}
+
+interface UsageTotals {
+	input: number;
+	output: number;
+	cacheRead: number;
+	cacheWrite: number;
+	cost: number;
+}
+
+function collectTotals(ctx: ExtensionContext): { totals: UsageTotals; cacheHitRate?: number } {
+	const totals: UsageTotals = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, cost: 0 };
+	let cacheHitRate: number | undefined;
+
+	const add = (usage: { input: number; output: number; cacheRead: number; cacheWrite: number; cost: { total: number } }) => {
+		totals.input += usage.input;
+		totals.output += usage.output;
+		totals.cacheRead += usage.cacheRead;
+		totals.cacheWrite += usage.cacheWrite;
+		totals.cost += usage.cost.total;
+	};
+
+	for (const entry of ctx.sessionManager.getEntries()) {
+		if (entry.type === "usage") {
+			add(entry.usage);
+		} else if (entry.type === "message" && entry.message.role === "assistant") {
+			add(entry.message.usage);
+			const prompt = entry.message.usage.input + entry.message.usage.cacheRead + entry.message.usage.cacheWrite;
+			cacheHitRate = prompt > 0 ? (entry.message.usage.cacheRead / prompt) * 100 : undefined;
+		} else if (entry.type === "message" && entry.message.role === "toolResult" && entry.message.usage) {
+			add(entry.message.usage);
+		} else if ((entry.type === "branch_summary" || entry.type === "compaction") && entry.usage) {
+			add(entry.usage);
+		}
+	}
+	return { totals, cacheHitRate };
+}
+
+function renderFooter(
+	ctx: ExtensionContext,
+	theme: Theme,
+	footerData: {
+		getGitBranch(): string | null;
+		getExtensionStatuses(): ReadonlyMap<string, string>;
+		getAvailableProviderCount(): number;
+	},
+	width: number,
+	autoCompact: boolean,
+): string[] {
+	const { totals, cacheHitRate } = collectTotals(ctx);
+	const contextUsage = ctx.getContextUsage();
+	const contextWindow = contextUsage?.contextWindow ?? ctx.model?.contextWindow ?? 0;
+	const contextPercentValue = contextUsage?.percent ?? 0;
+	const contextPercent = contextUsage?.percent != null ? contextPercentValue.toFixed(1) : "?";
+
+	let pwd = formatCwd(ctx.sessionManager.getCwd(), process.env.HOME || process.env.USERPROFILE);
+	const branch = footerData.getGitBranch();
+	if (branch) pwd = `${pwd} (${branch})`;
+	const sessionName = ctx.sessionManager.getSessionName();
+	if (sessionName) pwd = `${pwd} • ${sessionName}`;
+
+	const statsParts: string[] = [];
+	if (totals.input) statsParts.push(`↑${formatTokens(totals.input)}`);
+	if (totals.output) statsParts.push(`↓${formatTokens(totals.output)}`);
+	if (totals.cacheRead) statsParts.push(`R${formatTokens(totals.cacheRead)}`);
+	if (totals.cacheWrite) statsParts.push(`W${formatTokens(totals.cacheWrite)}`);
+	if ((totals.cacheRead > 0 || totals.cacheWrite > 0) && cacheHitRate !== undefined) {
+		statsParts.push(`CH${cacheHitRate.toFixed(1)}%`);
+	}
+	if (totals.cost) statsParts.push(`$${totals.cost.toFixed(3)}`);
+
+	const autoIndicator = autoCompact ? " (auto)" : "";
+	const contextPercentDisplay =
+		contextPercent === "?"
+			? `?/${formatTokens(contextWindow)}${autoIndicator}`
+			: `${contextPercent}%/${formatTokens(contextWindow)}${autoIndicator}`;
+	const coloredContext =
+		contextPercentValue > 90
+			? theme.fg("error", contextPercentDisplay)
+			: contextPercentValue > 70
+				? theme.fg("warning", contextPercentDisplay)
+				: contextPercentDisplay;
+	statsParts.push(coloredContext);
+
+	const statsLine = theme.fg("dim", statsParts.join(" "));
+
+	const model = ctx.model;
+	const modelName = model?.id || "no-model";
+	let modelLabel = modelName;
+	if (model?.reasoning) {
+		const thinking = ctx.thinkingLevel || "off";
+		modelLabel = thinking === "off" ? `${modelName} • thinking off` : `${modelName} • ${thinking}`;
+	}
+	let providerPrefix = "";
+	if (footerData.getAvailableProviderCount() > 1 && model) {
+		providerPrefix = `(${model.provider}) `;
+	}
+	const modelLine = `${theme.fg("dim", providerPrefix)}${theme.fg("accent", modelName)}${theme.fg("dim", modelLabel.slice(modelName.length))}`;
+
+	const lines: string[] = [];
+	lines.push(truncateToWidth(theme.fg("dim", pwd), width, theme.fg("dim", "...")));
+	lines.push(truncateToWidth(statsLine, width, theme.fg("dim", "...")));
+
+	const statuses = footerData.getExtensionStatuses();
+	if (statuses.size > 0) {
+		const sorted = Array.from(statuses.entries())
+			.sort(([a], [b]) => a.localeCompare(b))
+			.map(([, text]) => sanitizeStatus(text));
+		lines.push(truncateToWidth(sorted.join(" "), width, theme.fg("dim", "...")));
+	}
+
+	lines.push(theme.fg("borderMuted", "─".repeat(Math.max(1, width))));
+	lines.push(truncateToWidth(modelLine, width, theme.fg("dim", "...")));
+	return lines;
+}
+
+export default function (pi: ExtensionAPI) {
+	let requestRender: (() => void) | undefined;
+
+	pi.on("session_start", async (_event, ctx) => {
+		ctx.ui.setFooter((tui, theme, footerData) => {
+			requestRender = () => tui.requestRender();
+			const unsubscribe = footerData.onBranchChange(() => tui.requestRender());
+			return {
+				dispose() {
+					unsubscribe();
+					requestRender = undefined;
+				},
+				invalidate() {},
+				render(width: number): string[] {
+					const autoCompact = pi.getSettings().compaction?.enabled !== false;
+					return renderFooter(ctx, theme, footerData, width, autoCompact);
+				},
+			};
+		});
+	});
+
+	pi.on("model_select", async () => requestRender?.());
+	pi.on("thinking_level_select", async () => requestRender?.());
+	pi.on("session_shutdown", async () => requestRender?.());
+}
+```
+
 ## Verdict
 
-Pi plus Qwen 4 on Splash is much more usable than the old 9B Ollama setup, and the RAM line makes it obvious how tight memory is on a 16 GB machine. It doesn't turn the MacBook Air into a cloud cluster, and testing is still ongoing, but for supervised edits, shell commands and publishing this blog, it now does the job. For the model, Splash setup and the token-speed footer script, read the [Best Local Model for a 16 GB Mac note](/posts/qwen4-16gb-macbook-air-splash-pi/).
+Pi plus Qwen 4 on Splash is much more usable than the old 9B Ollama setup, and the footer rows make it obvious how tight memory is on a 16 GB machine and which model is answering. It doesn't turn the MacBook Air into a cloud cluster, and testing is still ongoing, but for supervised edits, shell commands and publishing this blog, it now does the job. For the model, Splash setup and the token-speed footer script, read the [Best Local Model for a 16 GB Mac note](/posts/qwen4-16gb-macbook-air-splash-pi/).
