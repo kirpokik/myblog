@@ -2420,31 +2420,49 @@ button:focus-visible {
 }
 
 .project-action-primary {
-  background: var(--accent);
-  color: var(--background);
+  background: #b4611f;
+  color: #fff;
 }
 
 .project-action-primary:hover,
 .project-action-primary:focus-visible {
-  background: var(--accent-hover);
-  color: var(--background);
+  background: #9a5219;
+  color: #fff;
 }
 
 .project-action-secondary {
   background: transparent;
-  border-color: var(--border);
+  border-color: color-mix(in srgb, #d99a5b 34%, var(--border));
   color: var(--foreground);
 }
 
 .project-action-secondary:hover,
 .project-action-secondary:focus-visible {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
-  color: var(--accent);
+  border-color: #d98d4a;
+  background: rgba(226, 162, 107, 0.14);
+  color: #9a5515;
+}
+
+:root[data-theme="dark"] .project-action-primary {
+  background: #d18a4d;
+  color: #1b1510;
+}
+
+:root[data-theme="dark"] .project-action-primary:hover,
+:root[data-theme="dark"] .project-action-primary:focus-visible {
+  background: #e2a26b;
+  color: #1b1510;
+}
+
+:root[data-theme="dark"] .project-action-secondary:hover,
+:root[data-theme="dark"] .project-action-secondary:focus-visible {
+  border-color: #d99a5b;
+  background: rgba(240, 183, 127, 0.14);
+  color: #f0b77f;
 }
 
 .project-action:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  outline: 2px solid rgba(217, 138, 70, 0.5);
   outline-offset: 2px;
 }
 
