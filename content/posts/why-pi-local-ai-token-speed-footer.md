@@ -2,7 +2,7 @@
 title: "Pi for Local AI + a RAM Monitor in the Footer"
 date: 2026-12-23
 draft: false
-description: "Why I use the Pi coding agent with local Qwen4 on a 16 GB Mac, how it compares with OpenCode, and a small Pi extension that keeps free RAM, total memory and swap in the footer."
+description: "Why I use the Pi coding agent with local Qwen4 on a 16 GB Mac, how it compares with OpenCode, and a small Pi extension that adds an aligned RAM/swap row below the editor."
 tags: ["AI", "Local AI", "Pi", "Qwen", "Extensions", "RAM"]
 categories: ["Blog"]
 ShowToc: true
@@ -10,7 +10,7 @@ showBreadcrumbs: true
 comments: true
 ---
 
-After I moved my local setup from Ollama to Splash 1.8.2 with Qwen 4 (covered in the [previous note](/posts/qwen4-16gb-macbook-air-splash-pi/)), the other half of the experiment was the terminal agent. I used [Pi](https://pi.dev) ([GitHub](https://github.com/earendil-works/pi)) instead of OpenCode, and then added a small extension that keeps RAM and swap usage at the bottom of the Pi window.
+After I moved my local setup from Ollama to Splash 1.8.2 with Qwen 4 (covered in the [previous note](/posts/qwen4-16gb-macbook-air-splash-pi/)), the other half of the experiment was the terminal agent. I used [Pi](https://pi.dev) ([GitHub](https://github.com/earendil-works/pi)) instead of OpenCode, and then added a small extension that shows RAM and swap usage as a clean row below the editor.
 
 Here's the short version of why Pi, what the alternatives are, and the script.
 
@@ -56,22 +56,23 @@ Pi is not magic — it's still an early, command-line-oriented tool, and a local
 
 ## A RAM monitor in Pi's footer
 
-On a 16 GB machine the model is most of the RAM, so I added a second small Pi extension: `~/.pi/agent/extensions/ram-status.ts`. It keeps a live memory line at the bottom of Pi while the agent is open. You can [download ram-status.ts here](/files/ram-status.ts) — the full code is below too.
+On a 16 GB machine the model is most of the RAM, so I added a second small Pi extension: `~/.pi/agent/extensions/ram-status.ts`. It adds an aligned Memory row below the Pi editor while the agent is open, so it does not collide with the Tokens row from the other script. You can [download ram-status.ts here](/files/ram-status.ts) — the full code is below too.
 
-{{< img src="/images/pi-qwen4-footer.webp" alt="Pi footer in Herdr showing the Qwen4 token line and the RAM monitor with free RAM, total memory and swap" style="max-width: 100%;" >}}
+{{< img src="/images/pi-qwen4-footer.webp" alt="Pi in Herdr showing aligned Tokens and Memory rows below the editor with free RAM, total memory and swap" style="max-width: 100%;" >}}
 
-<p align="center"><em>The RAM line sits next to the token stats: free RAM, total memory and swap, refreshed every two seconds.</em></p>
+<p align="center"><em>Two tidy rows below the editor: Tokens from the first script, Memory from this one.</em></p>
 
-The memory line looks like this:
+The Memory row looks like this:
 
 ```text
-│ RAM · 15% free · 16 GB total · swap 4.7/6.0G
+Memory  RAM 15% free  ·  16 GB total  ·  swap 4.7/6.0G
 ```
 
-When the token script from the [16 GB MacBook Air note](/posts/qwen4-16gb-macbook-air-splash-pi/) is loaded too, both lines share the footer status line:
+When the token script from the [16 GB MacBook Air note](/posts/qwen4-16gb-macbook-air-splash-pi/) is loaded too, both widgets stack neatly below the editor:
 
 ```text
-Qwen4 · last ↑20k (cache 100%) · ↓2 · 25.0 tok/s · TTFT 0.65s · 0.73s total │ RAM · 15% free · 16 GB total · swap 4.7/6.0G
+Tokens  ↑20k (cache 100%)  ·  ↓2  ·  25.0 tok/s  ·  TTFT 0.65s  ·  0.73s total
+Memory  RAM 18% free  ·  16 GB total  ·  swap 4.2/5.0G
 ```
 
 Where the numbers come from:
@@ -79,16 +80,17 @@ Where the numbers come from:
 - **free %** — `memory_pressure -Q` (`free percentage`);
 - **total memory** — `sysctl -n hw.memsize`;
 - **swap** — `sysctl -n vm.swapusage` (`used` / `total`);
-- the line refreshes every 2 seconds with `setInterval` and stops the timer on `session_shutdown`.
+- rendered with `ctx.ui.setWidget(..., { placement: "belowEditor" })`, so it gets its own row instead of sharing the footer line;
+- the row refreshes every 2 seconds with `setInterval` and stops the timer on `session_shutdown`.
 
-It's macOS-only; on other systems the status is simply not shown. On 16 GB this makes it obvious when free RAM drops into single digits or swap starts growing — before the laptop starts swapping hard. Save it as `~/.pi/agent/extensions/ram-status.ts`, run `/reload` in Pi, and the line appears.
+It's macOS-only; on other systems the row is simply not shown. On 16 GB this makes it obvious when free RAM drops into single digits or swap starts growing — before the laptop starts swapping hard. Save it as `~/.pi/agent/extensions/ram-status.ts`, run `/reload` in Pi, and the row appears.
 
 ```ts
 /**
  * Pi RAM Status Extension
  *
- * Adds a compact memory monitor to the Pi footer (macOS):
- *   │ RAM · 17% free · 16 GB total · swap 4.7/6.0G
+ * Adds a compact memory row below the Pi editor (macOS):
+ *   Memory  RAM 17% free  ·  16 GB total  ·  swap 4.7/6.0G
  *
  * Refreshes every couple of seconds and stays visible while Pi is open.
  */
@@ -96,7 +98,7 @@ It's macOS-only; on other systems the status is simply not shown. On 16 GB this 
 import { execFileSync } from "node:child_process";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 
-const STATUS_KEY = "ram-status";
+const WIDGET_KEY = "ram-status";
 const REFRESH_MS = 2000;
 
 interface MemoryInfo {
@@ -132,7 +134,7 @@ function readMemory(): MemoryInfo | null {
 }
 
 function memoryLine(info: MemoryInfo): string {
-	const parts: string[] = [`${info.freePercent}% free`];
+	const parts: string[] = [`RAM ${info.freePercent}% free`];
 	if (info.totalGb !== undefined) parts.push(`${Math.round(info.totalGb)} GB total`);
 	if (info.swapUsedGb !== undefined) {
 		parts.push(
@@ -141,17 +143,16 @@ function memoryLine(info: MemoryInfo): string {
 				: `swap ${info.swapUsedGb.toFixed(1)}G`,
 		);
 	}
-	return parts.join(" · ");
+	return parts.join("  ·  ");
 }
 
 function show(ctx: ExtensionContext): void {
 	const info = readMemory();
 	if (!info) {
-		ctx.ui.setStatus(STATUS_KEY, undefined);
+		ctx.ui.setWidget(WIDGET_KEY, undefined);
 		return;
 	}
-	const theme = ctx.ui.theme;
-	ctx.ui.setStatus(STATUS_KEY, `${theme.fg("accent", "│ RAM")}${theme.fg("dim", ` · ${memoryLine(info)}`)}`);
+	ctx.ui.setWidget(WIDGET_KEY, [`Memory  ${memoryLine(info)}`], { placement: "belowEditor" });
 }
 
 export default function (pi: ExtensionAPI) {

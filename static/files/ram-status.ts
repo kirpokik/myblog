@@ -1,8 +1,8 @@
 /**
  * Pi RAM Status Extension
  *
- * Adds a compact memory monitor to the Pi footer (macOS):
- *   │ RAM · 17% free · 16 GB total · swap 4.7/6.0G
+ * Adds a compact memory row below the Pi editor (macOS):
+ *   Memory  RAM 17% free  ·  16 GB total  ·  swap 4.7/6.0G
  *
  * Refreshes every couple of seconds and stays visible while Pi is open.
  */
@@ -10,7 +10,7 @@
 import { execFileSync } from "node:child_process";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 
-const STATUS_KEY = "ram-status";
+const WIDGET_KEY = "ram-status";
 const REFRESH_MS = 2000;
 
 interface MemoryInfo {
@@ -46,7 +46,7 @@ function readMemory(): MemoryInfo | null {
 }
 
 function memoryLine(info: MemoryInfo): string {
-	const parts: string[] = [`${info.freePercent}% free`];
+	const parts: string[] = [`RAM ${info.freePercent}% free`];
 	if (info.totalGb !== undefined) parts.push(`${Math.round(info.totalGb)} GB total`);
 	if (info.swapUsedGb !== undefined) {
 		parts.push(
@@ -55,17 +55,16 @@ function memoryLine(info: MemoryInfo): string {
 				: `swap ${info.swapUsedGb.toFixed(1)}G`,
 		);
 	}
-	return parts.join(" · ");
+	return parts.join("  ·  ");
 }
 
 function show(ctx: ExtensionContext): void {
 	const info = readMemory();
 	if (!info) {
-		ctx.ui.setStatus(STATUS_KEY, undefined);
+		ctx.ui.setWidget(WIDGET_KEY, undefined);
 		return;
 	}
-	const theme = ctx.ui.theme;
-	ctx.ui.setStatus(STATUS_KEY, `${theme.fg("accent", "│ RAM")}${theme.fg("dim", ` · ${memoryLine(info)}`)}`);
+	ctx.ui.setWidget(WIDGET_KEY, [`Memory  ${memoryLine(info)}`], { placement: "belowEditor" });
 }
 
 export default function (pi: ExtensionAPI) {
