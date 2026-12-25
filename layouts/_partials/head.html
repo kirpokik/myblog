@@ -16,7 +16,7 @@
 <meta name="robots" content="index, follow">
 {{- end }}
 
-<title>{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}</title>
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ with .Title }}{{ . }} | {{ end }}ksorok.in{{ end }}</title>
 
 <meta name="description" content="{{- with .Description }}{{ . }}{{- else }}{{- with site.Params.description }}{{ . }}{{- end }}{{- end -}}">
 <meta name="author" content="Kostiantyn Sorokin">
@@ -93,9 +93,9 @@
     </script>
     {{- end }}
 {{- else }}
-    <meta property="og:url" content="{{ site.BaseURL }}">
+    <meta property="og:url" content="{{ .Permalink }}">
     <meta property="og:site_name" content="{{ site.Title }}">
-    <meta property="og:title" content="{{ site.Title }}">
+    <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title | plainify }}{{ end }}">
     <meta property="og:description" content="{{ site.Params.description }}">
     <meta property="og:locale" content="en-us">
     <meta property="og:type" content="website">

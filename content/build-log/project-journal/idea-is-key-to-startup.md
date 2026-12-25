@@ -2,7 +2,7 @@
 title: "The Idea as the Key to Any Startup"
 date: 2025-05-31
 description: "A startup begins with a strong idea. This article explores how ideas shape startups, where to find them, and how to develop them into real products."
-tags: ["startup", "ideas", "mvp", "creativity", "product thinking"]
+tags: ["MVP"]
 categories: ["build-log", "project-journal"]
 category: "Code Notes"
 comments: true

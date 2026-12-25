@@ -1,7 +1,8 @@
 ---
 title: "Pidchas Log #01: The Startup Idea & Vision"
 date: 2025-06-01
-tags: ["mvp", "process", "ph"]
+description: "Pidchas Log #01: the idea behind Pidchas, a free pre-sale marketplace where sellers can publish upcoming products before stock arrives."
+tags: ["MVP"]
 categories: ["my-road-to-ph"]
 category: "Pidchas Startup "
 type: build-log

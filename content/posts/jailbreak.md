@@ -3,7 +3,7 @@ title: "Jailbreak"
 date: 2025-07-19
 draft: true
 description: "Draft — to be written"
-tags: ["tech"]
+tags: []
 categories: ["Blog"]
 category: "Blog"
 ShowToc: true

@@ -3,7 +3,7 @@ title: "Pi for Local AI + a RAM Monitor in the Footer"
 date: 2026-12-23
 draft: false
 description: "Why I use the Pi coding agent with local Qwen4 on a 16 GB Mac, how it compares with OpenCode, and a small Pi extension that adds an aligned RAM/swap row below the editor."
-tags: ["AI", "Local AI", "Pi", "Qwen", "Extensions", "RAM"]
+tags: ["AI", "Local AI", "Pi", "Qwen"]
 categories: ["Blog"]
 ShowToc: true
 showBreadcrumbs: true

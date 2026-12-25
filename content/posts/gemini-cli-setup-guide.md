@@ -2,15 +2,15 @@
 title: "Gemini CLI: A Fresh Setup Guide"
 date: 2025-07-09
 description: "Stuck installing the Gemini CLI on Windows 11? This is a real-world guide to fixing common npm errors, PowerShell policies, and Google Cloud setup issues that most tutorials don't show you."
-tags: ["Gemini", "CLI", "Windows 11", "Node.js", "npm", "PowerShell", "Google Cloud", "Tutorial"]
+tags: ["Windows"]
 categories: ["Guides"]
 ShowToc: true
 showBreadcrumbs: true
 comments: true
 share_image: "/images/gemini-cli-setup-cover.webp"
-featured: true
-weight: 2
 ---
+
+> **Update, December 2026:** since June 18, 2026 Gemini CLI no longer serves free, Google AI Pro or Ultra accounts. It needs a paid API key or an enterprise license. For personal accounts Google now offers [Antigravity CLI](https://antigravity.google/docs/gcli-migration). The steps below are kept for reference.
 
 ## The Problem: When "Easy Install" Isn't Easy
 

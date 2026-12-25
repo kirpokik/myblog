@@ -2,7 +2,7 @@
 title: "The Easy Way to Find and Sync Subtitles"
 date: 2025-06-03
 description: "A step-by-step guide on solving subtitle desynchronization and encoding issues using VLC, VLSub, and Subtitle Edit."
-tags: ["movies", "language learning", "subtitles", "vlc", "tutorial"]
+tags: ["Movies", "Subtitles"]
 categories: ["Blog"]
 category: "Blog"
 ShowToc: true

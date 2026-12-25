@@ -74,6 +74,8 @@ def parse_front_matter(rel, path):
         die(f"{rel}: имя файла должно быть kebab-case: <slug>.md")
     if re.search(r"\b(TODO|TBD|FIXME|Lorem ipsum)\b", text, re.I):
         die(f"{rel}: в тексте остались заглушки (TODO/TBD/FIXME/Lorem ipsum)")
+    if re.search(r"Место для|Здесь ты вставляешь|\[brief summary|yourprofile", text):
+        die(f"{rel}: в тексте остался шаблон")
     refs = []
     for ref in re.findall(r"""["'(\s]((?:/images/|/assets/|/files/)[^)"'\s>]+)""", text):
         ref = ref.split("?")[0].split("#")[0]

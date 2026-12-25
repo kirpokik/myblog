@@ -3,7 +3,7 @@ title: "Best Local Model for a 16 GB Mac: Qwen4 and Splash"
 date: 2026-12-23
 draft: false
 description: "The best local AI I've run on a 16 GB MacBook Air M5: Qwen4-35B-A3B on Splash 1.8.2 with Pi. Stack, launch flags, prompts and measured tok/s."
-tags: ["AI", "Local AI", "Qwen", "Splash", "Pi"]
+tags: ["AI", "Local AI", "Pi", "Qwen"]
 categories: ["Blog"]
 ShowToc: true
 showBreadcrumbs: true
@@ -13,7 +13,7 @@ comments: true
 My €1,000 MacBook Air M5 has 16 GB of RAM. The first local setup — Ollama with Qwen 3.5 9B and Gemma 4 12B — worked, but the 9B model wasn't good enough for multi-step tasks. I said I'd test other setups, and this is the next step: I replaced the old models with **Qwen 4 35B A3B on Splash 1.8.2**, using the recipe from Bart Explains Local AI's video *Local AI on a 16GB Mac Mini… This Feels Different (Qwen 4)*.
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 1.5rem 0;">
-  <iframe src="https://www.youtube.com/embed/ayxQ_vkuUqM" title="Local AI on a 16GB Mac Mini… This Feels Different (Qwen 4)" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <iframe src="https://www.youtube-nocookie.com/embed/ayxQ_vkuUqM" title="Local AI on a 16GB Mac Mini… This Feels Different (Qwen 4)" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 Watch on YouTube: [Local AI on a 16GB Mac Mini… This Feels Different (Qwen 4)](https://www.youtube.com/watch?v=ayxQ_vkuUqM). The companion repo with the launch flags, benchmarks and configs is [Barty-Bart/local-ai-resources](https://github.com/Barty-Bart/local-ai-resources/tree/main/youtube/2026-12-20-qwen-4-16gb-mac-mini).

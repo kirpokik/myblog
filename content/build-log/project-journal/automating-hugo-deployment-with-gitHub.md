@@ -2,7 +2,7 @@
 title: "Hugo Site Deployment with GitHub Actions"
 date: 2025-06-24
 description: "Learn how to automate the deployment of your Hugo static site to an FTP hosting provider using GitHub Actions"
-tags: ["hugo", "deployment", "github", "ftp", "automation", "web dev"]
+tags: ["Hugo"]
 categories: ["build-log", "project-journal"]
 category: "Code Notes"
 comments: true

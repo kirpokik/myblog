@@ -12,6 +12,8 @@ featured: true
 weight: -1
 ---
 
+**Update:** I found a much better setup, see [Qwen4 and Splash](/posts/qwen4-16gb-macbook-air-splash-pi/).
+
 I paid about €1,000 for a MacBook Air M5 (16 GB RAM, 512 GB SSD) to test whether a base Apple Silicon laptop can run a local AI agent without API bills or cloud calls.
 
 It works, but the results aren't encouraging yet. Inference is local and private, and Pi can drive Qwen or Gemma as a terminal agent — but on real tasks the model is weak, slow on anything long, and heats up the fanless laptop. Testing continues.
@@ -103,10 +105,11 @@ npm install -g @earendil-works/pi-coding-agent
 # 5. Pi config
 mkdir -p ~/.pi/agent
 curl -fsSL https://ksorok.in/files/pi-local-ai-config.zip -o /tmp/pi-local-ai-config.zip
+cp -r ~/.pi/agent ~/.pi/agent.bak 2>/dev/null
 unzip -o /tmp/pi-local-ai-config.zip -d ~/.pi/agent
 
 # 6. Launch Qwen through Pi
-cd ~/Projects/myblog
+cd /path/to/your/project
 pi --model ollama/qwen3.5:9b --thinking off
 ```
 

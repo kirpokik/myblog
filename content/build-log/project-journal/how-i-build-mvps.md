@@ -1,8 +1,9 @@
 ---
 title: "How I Build MVPs: From Idea to Launch"
 date: 2025-05-30
-description: "Exploring the reasons behind choosing Django as the core framework for my current project."
-tags: ["django", "framework", "project", "mvp", "web development"]
+draft: true
+description: "How I turn everyday problems into small, testable MVPs: where the ideas come from, what I aim for, and the steps in my build workflow."
+tags: ["Django", "MVP"]
 categories: ["build-log", "project-journal"]
 category: "Code Notes"
 comments: true
@@ -42,9 +43,8 @@ I want something that:
 
 ## ⚙️ My Workflow (Simplified)
 
-```mermaid
-graph TD;
-  A[Problem or Idea] --> B[Write it down];
-  B --> C[Define core feature];
-  C --> D[Build MVP with Django];
-  D --> E[Test it myself or with friends];
+1. Problem or idea
+2. Write it down
+3. Define the core feature
+4. Build the MVP with Django
+5. Test it myself or with friends

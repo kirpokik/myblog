@@ -2,7 +2,7 @@
 title: "Choosing Hugo for My Blog in 2025"
 date: 2025-06-01
 description: "In this post, I explain why I chose Hugo as the engine for my blog, comparing it with WordPress, Ghost, Jekyll, and other platforms."
-tags: ["hugo", "static site", "blogging", "developer tools"]
+tags: ["Hugo"]
 categories: ["Blog"]
 category: "Blog"
 comments: true
@@ -71,7 +71,7 @@ Each has its niche — but for a **clean and focused blog**, Hugo hits the sweet
 I wanted to:
 
 - ✅ Write in Markdown
-- ✅ Deploy with Git + GitHub Pages/Netlify
+- ✅ Deploy with Git + Vercel
 - ✅ Avoid CMS logins, plugins, updates, and security issues
 - ✅ Use clean, elegant themes
 - ✅ Keep things fast, stable, and minimal
@@ -90,4 +90,4 @@ And once you get used to the Go templating syntax, it’s actually kind of fun �
 
 ---
 
-💬 *What are you using for your blog? Have you tried Hugo? Let me know in the comments or reach out on [Twitter](https://twitter.com/yourprofile).*
+💬 *What are you using for your blog? Have you tried Hugo? Let me know in the comments.*

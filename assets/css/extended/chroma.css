@@ -218,7 +218,7 @@ code {
 }
 
 .chroma .sd {
-    color: #6e738d
+    color: #979db5
 }
 
 .chroma .s2 {
@@ -230,7 +230,7 @@ code {
 }
 
 .chroma .sh {
-    color: #6e738d
+    color: #979db5
 }
 
 .chroma .si {
@@ -295,37 +295,37 @@ code {
 }
 
 .chroma .c {
-    color: #6e738d;
+    color: #979db5;
     font-style: italic
 }
 
 .chroma .ch {
-    color: #6e738d;
+    color: #979db5;
     font-style: italic
 }
 
 .chroma .cm {
-    color: #6e738d;
+    color: #979db5;
     font-style: italic
 }
 
 .chroma .c1 {
-    color: #6e738d;
+    color: #979db5;
     font-style: italic
 }
 
 .chroma .cs {
-    color: #6e738d;
+    color: #979db5;
     font-style: italic
 }
 
 .chroma .cp {
-    color: #6e738d;
+    color: #979db5;
     font-style: italic
 }
 
 .chroma .cpf {
-    color: #6e738d;
+    color: #979db5;
     font-weight: 700;
     font-style: italic
 }

@@ -1,8 +1,8 @@
 ---
 title: "Django for My MVP: Fast, Simple, Reliable"
 date: 2025-05-30
-description: "Exploring the reasons behind choosing Django as the core framework for my current project."
-tags: ["django", "framework", "project", "mvp", "web development"]
+description: "Why I picked Django over Flask, FastAPI, Node.js and Next.js to build the MVP of a pre-sale marketplace."
+tags: ["Django", "MVP"]
 categories: ["build-log", "project-journal"]
 category: "Code Notes"
 comments: true
@@ -14,7 +14,7 @@ When starting a new project, one of the hardest and most important decisions is 
 
 ## My Project Goals
 
-The project is focused on [brief summary — e.g., a marketplace for pre-sale products]. It requires:
+The project is focused on a pre-sale marketplace for sellers who import goods. It requires:
 
 - User accounts and authentication
 - Admin dashboard for content and product management

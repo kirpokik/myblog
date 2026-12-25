@@ -2420,7 +2420,7 @@ button:focus-visible {
 }
 
 .project-action-primary {
-  background: #b4611f;
+  background: #ad5c1c;
   color: #fff;
 }
 
@@ -2745,3 +2745,5 @@ html.search-modal-open {
     display: none;
   }
 }
+
+.post-content img { height: auto; }

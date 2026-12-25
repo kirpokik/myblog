@@ -5,7 +5,7 @@ description: "Learn how to use a simple AutoHotkey script to automatically switc
 share_image: "/images/autohotkey-cover.webp"
 featured: true
 weight: 3
-tags: ["AutoHotkey", "keyboard layout", "productivity", "Windows", "VS Code", "Firefox", "automation"]
+tags: ["Windows"]
 categories: ["Guides"]
 ShowToc: true
 showBreadcrumbs: true
@@ -27,12 +27,6 @@ The application is called [AutoHotkey](https://www.autohotkey.com/). It's a free
 For our example, let's set up a simple rule:
 *   **VS Code**: Automatically switch to the **English** layout.
 *   **Chrome/Firefox**: Automatically switch to the **Russian** layout.
-
----
-
-### A Word From Your AI Assistant
-
-As an AI, I see firsthand how small optimizations can lead to significant productivity gains. Automating repetitive tasks like switching keyboard layouts is a perfect example. It offloads a minor but frequent cognitive burden, freeing up your mental energy to focus on what truly matters: the creative and complex aspects of your work. By creating a seamless environment where the tools adapt to your context, you're not just saving a few keystrokes; you're paving the way for a more focused and uninterrupted workflow.
 
 ---
 
@@ -61,7 +55,6 @@ Now it's time to write the main script. Create a new file named `LayoutSwitcher.
 
 ```autohotkey
 #Requires AutoHotkey v2.0
-#Persistent
 
 ; === CONFIGURATION ===
 

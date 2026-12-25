@@ -1,7 +1,7 @@
 - name: "SubSnap"
   status: "Live"
   tagline: "Translated subtitles for short videos"
-  description: "Paste a TikTok, Instagram Reels or Facebook video link and get it back with translated subtitles in 37 languages. Up to 3 minutes per clip, one video free without signup."
+  description: "Paste a TikTok, Instagram Reels or Facebook video link and get it back with translated subtitles in 37 languages. Up to 3 minutes per clip as a guest, 5 minutes with a free account, one video free without signup."
   url: "https://subsnap.cloud"
   cta: "Try SubSnap"
   readMore: "/build-log/my-road-to-ph/subsnap-short-video-translator/"

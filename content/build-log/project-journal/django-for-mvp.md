@@ -1,8 +1,8 @@
 ---
 title: "Why Django Is Perfect for Building MVP Applications"
 date: 2025-05-30
-description: "Exploring the reasons behind choosing Django as the core framework for my current project."
-tags: ["django", "framework", "project", "mvp", "web development"]
+description: "A practical look at Django for MVPs: built-in admin, ORM and auth, and how it compares with Next.js, Laravel, Rails and no-code tools."
+tags: ["Django", "MVP"]
 categories: ["build-log", "project-journal"]
 category: "Code Notes"
 type: post
@@ -69,8 +69,6 @@ Django, the high-level Python web framework, offers:
 | Hosting & DevOps          | Built-in                        | Requires setup (Heroku, Railway)
 | Extending with APIs       | Often limited                   | ✅ Full flexibility
 
-> 📝 **Место для твоих мыслей**: расскажи, что ты пробовал или думал насчёт ноу-кода, почему всё-таки выбрал код и именно Django
-
 ---
 
 ## ⚔️ Django vs Next.js (React Meta-Framework)
@@ -82,14 +80,6 @@ Both are powerful — but target different needs:
 - For MVPs, Django often allows you to move faster — especially for internal tools, dashboards, or anything requiring forms, auth, and data manipulation.
 
 💡 *Some teams even use Django + Next.js together: Django as API backend (via Django REST Framework), and Next.js as the frontend.*
-
-> 📝 **Место для твоего комментария**: хочешь ли ты в будущем использовать Next.js или уже пробовал?
-
----
-
-## 🔄 My Own Thoughts on Using Django
-
-> ✍️ _[Здесь ты вставляешь свой абзац/блок: что именно тебе понравилось в Django, как это ускорило разработку твоего проекта, как выглядит структура, как легко деплоить, как admin помог, и т.д.]_
 
 ---
 

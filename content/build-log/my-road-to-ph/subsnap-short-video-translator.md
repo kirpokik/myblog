@@ -2,7 +2,7 @@
 title: "SubSnap App: Translated Subtitles for Short Videos"
 date: 2026-12-22
 description: "SubSnap App is my web project that adds translated subtitles to short videos from TikTok, Instagram Reels and Facebook. What works today, how to try it for free, and where it is going."
-tags: ["subsnap", "subtitles", "shorts", "web-app"]
+tags: ["Subtitles"]
 categories: ["my-road-to-ph"]
 type: build-log
 draft: false
@@ -21,7 +21,7 @@ I keep running into short videos that look interesting, but I can't understand t
 
 Paste a public **TikTok**, **Instagram Reels** or **Facebook** video link, pick the subtitle language, and watch the video with translated subtitles on top. The original audio stays, and [SubSnap App](https://subsnap.cloud) detects the spoken language and translates it for you.
 
-- Up to 3 minutes per video.
+- Up to 3 minutes per video without an account, 5 minutes with a free account.
 - Public videos with clear speech.
 - 37 subtitle languages.
 - Adjustable subtitle size, color and position.
@@ -41,11 +41,11 @@ Before pasting, open the video in a private browser window: if the clip requires
 
 ## What you can do today
 
-[SubSnap App](https://subsnap.cloud) 2.3 is live. We're continuing to improve video imports, clearer errors and translation quality, so feedback still matters: tell me what worked, and what broke.
+[SubSnap App](https://subsnap.cloud) 2.4 is live. We're continuing to improve video imports, clearer errors and translation quality, so feedback still matters: tell me what worked, and what broke.
 
 Things you can test right now:
 
-- TikTok, Instagram Reels and Facebook clips up to 3 minutes;
+- TikTok, Instagram Reels and Facebook clips up to 3 minutes as a guest or 5 minutes with a free account;
 - different subtitle languages and styling options;
 - MP4 downloads and sharing links;
 - errors and unusual links — if something fails, use **Report this problem** next to the error, or email [support@subsnap.cloud](mailto:support@subsnap.cloud).
